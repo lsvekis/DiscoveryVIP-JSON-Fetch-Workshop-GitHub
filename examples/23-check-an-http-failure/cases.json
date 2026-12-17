@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/missing.json"
+    },
+    "variant": "main",
+    "expected": "HTTP 404",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/missing.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "alternate",
+    "expected": "Loaded",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "main",
+    "expected": {
+      "status": 200,
+      "body": ""
+    },
+    "requestCount": 1,
+    "requestMethod": "HEAD",
+    "requestPaths": [
+      "samples/profile.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "alternate",
+    "expected": {
+      "status": 200,
+      "body": ""
+    },
+    "requestCount": 1,
+    "requestMethod": "HEAD",
+    "requestPaths": [
+      "samples/profile.json"
+    ]
+  }
+]

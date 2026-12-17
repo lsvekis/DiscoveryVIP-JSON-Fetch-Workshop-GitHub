@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Main example",
+    "input": "{\"name\":\"Maya\",}",
+    "variant": "main",
+    "expected": "Invalid JSON",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": "{\"name\":\"Lin\"}",
+    "variant": "alternate",
+    "expected": {
+      "name": "Lin"
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

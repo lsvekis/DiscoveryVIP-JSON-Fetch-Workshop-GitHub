@@ -1,0 +1,21 @@
+name: Workshop tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm test
+      - name: PHP syntax when available
+        run: |
+          if command -v php >/dev/null 2>&1; then
+            php -l api/demo.php
+          else
+            echo "PHP CLI unavailable; deploy-time PHP checks remain necessary."
+          fi

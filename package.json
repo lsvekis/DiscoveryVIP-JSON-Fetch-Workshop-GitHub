@@ -1,0 +1,14 @@
+{
+  "name": "json-fetch-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fifty code-first JSON and fetch exercises with real sample requests, a stateless demo API and controlled tests.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:examples": "python3 scripts/build-examples.py",
+    "build:download": "python3 scripts/build-download.py"
+  },
+  "engines": { "node": ">=20" }
+}

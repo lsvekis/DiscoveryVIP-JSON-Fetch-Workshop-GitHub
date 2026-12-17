@@ -1,0 +1,36 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/settings.json"
+      ]
+    },
+    "variant": "main",
+    "expected": "Maya / CAD",
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json",
+      "samples/settings.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/settings.json"
+      ]
+    },
+    "variant": "alternate",
+    "expected": "Lin / USD",
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json",
+      "samples/settings.json"
+    ]
+  }
+]

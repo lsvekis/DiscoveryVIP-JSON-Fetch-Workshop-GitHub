@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "main",
+    "expected": "AbortError",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "alternate",
+    "expected": "AbortError",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/missing.json"
+      ]
+    },
+    "variant": "main",
+    "expected": [
+      "Maya"
+    ],
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json",
+      "samples/missing.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/missing.json"
+      ]
+    },
+    "variant": "alternate",
+    "expected": [
+      "Lin"
+    ],
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json",
+      "samples/missing.json"
+    ]
+  }
+]

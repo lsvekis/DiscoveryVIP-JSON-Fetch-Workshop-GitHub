@@ -1,0 +1,37 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/products.json",
+      "page": 2,
+      "size": 2
+    },
+    "variant": "main",
+    "expected": [
+      "Pencil",
+      "Bag"
+    ],
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/products.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/products.json",
+      "page": 1,
+      "size": 1
+    },
+    "variant": "alternate",
+    "expected": [
+      "Lamp"
+    ],
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/products.json"
+    ]
+  }
+]

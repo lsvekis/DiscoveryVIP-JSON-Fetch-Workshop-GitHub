@@ -1,0 +1,10 @@
+{
+  "id": 7,
+  "name": "Maya",
+  "address": {
+    "city": "Toronto"
+  },
+  "display-name": "Maya C",
+  "credits": 0,
+  "nickname": null
+}

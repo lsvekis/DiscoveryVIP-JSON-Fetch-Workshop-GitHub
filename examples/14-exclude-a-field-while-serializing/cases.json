@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "name": "Maya",
+      "token": "DEMO_ONLY"
+    },
+    "variant": "main",
+    "expected": "{\"name\":\"Maya\"}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "name": "Lin",
+      "token": "DEMO"
+    },
+    "variant": "alternate",
+    "expected": "{\"name\":\"Lin\"}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

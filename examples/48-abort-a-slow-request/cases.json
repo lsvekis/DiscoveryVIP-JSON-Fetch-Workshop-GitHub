@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Main example",
+    "input": {},
+    "variant": "main",
+    "expected": "AbortError",
+    "requestCount": 1,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {},
+    "variant": "alternate",
+    "expected": "AbortError",
+    "requestCount": 1,
+    "requestMethod": "GET"
+  }
+]

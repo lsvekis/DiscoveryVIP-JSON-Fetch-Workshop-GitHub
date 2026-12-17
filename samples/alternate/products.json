@@ -1,0 +1,22 @@
+[
+  {
+    "id": 5,
+    "title": "Lamp",
+    "price": 25,
+    "stock": 1,
+    "category": "desk",
+    "tags": [
+      "light"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Case",
+    "price": 9,
+    "stock": 0,
+    "category": "travel",
+    "tags": [
+      "carry"
+    ]
+  }
+]

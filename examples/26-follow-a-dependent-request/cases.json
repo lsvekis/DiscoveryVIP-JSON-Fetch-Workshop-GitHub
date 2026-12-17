@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/catalog.json"
+    },
+    "variant": "main",
+    "expected": "Maya",
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/catalog.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/catalog.json"
+    },
+    "variant": "alternate",
+    "expected": "Lin",
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/catalog.json"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "record": {
+        "title": "Notebook"
+      }
+    },
+    "variant": "main",
+    "expected": {
+      "method": "POST",
+      "body": "{\"title\":\"Notebook\"}"
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "record": {
+        "title": "Lamp"
+      }
+    },
+    "variant": "alternate",
+    "expected": {
+      "method": "POST",
+      "body": "{\"title\":\"Lamp\"}"
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

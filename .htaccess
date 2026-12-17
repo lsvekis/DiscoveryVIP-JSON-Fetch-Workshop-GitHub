@@ -1,0 +1,5 @@
+DirectoryIndex index.html
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs .js
+  AddType application/json .json
+</IfModule>

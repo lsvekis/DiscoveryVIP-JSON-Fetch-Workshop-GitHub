@@ -1,0 +1,10 @@
+import test from'node:test';import assert from'node:assert/strict';import{apiReply}from'../assets/demo-api.mjs';import{readFileSync}from'node:fs';
+const products=JSON.parse(readFileSync(new URL('../samples/products.json',import.meta.url))),reply=(query,method='GET',body='',type='application/json')=>apiReply(new URL('https://lab.invalid/api/demo.php?'+query),method,new Headers({'Content-Type':type}),body,products);
+test('search uses the supplied query',()=>assert.deepEqual(reply('mode=search&q=NOTE').data.items.map(p=>p.id),[1]));
+test('page returns only requested items and explicit end marker',()=>{const r=reply('mode=page&page=2&size=2');assert.deepEqual(r.data.items.map(p=>p.id),[3,4]);assert.equal(r.data.nextPage,null);assert.equal(reply('mode=page&page=0').status,400);});
+test('echo really parses JSON and requires its content type',()=>{assert.deepEqual(reply('mode=echo','POST','{"title":"Book"}').data.received,{title:'Book'});assert.equal(reply('mode=echo','POST','{}','text/plain').status,415);assert.equal(reply('mode=echo','POST','broken').status,400);});
+test('validation rejects missing, fractional, text and out-of-range quantities',()=>{for(const quantity of [0,21,1.5,'2',null])assert.equal(reply('mode=validate','POST',JSON.stringify({quantity})).status,422);assert.equal(reply('mode=validate','POST','{"quantity":2}').status,200);});
+test('retry endpoint is explicit, bounded, stateless training behavior',()=>{assert.equal(reply('mode=retry&attempt=0').status,503);assert.equal(reply('mode=retry&attempt=1').status,503);assert.equal(reply('mode=retry&attempt=2').status,200);});
+test('delays have a maximum',()=>{assert.equal(reply('mode=delay&ms=999999').delay,250);assert.equal(reply('mode=delay&ms=-10').delay,0);});
+test('204 has no response JSON and unknown status is rejected',()=>{assert.equal(reply('mode=status&code=204').data,null);assert.equal(reply('mode=status&code=999').status,400);});
+test('unsupported methods and write attempts to read routes fail',()=>{assert.equal(reply('mode=search','DELETE').status,405);assert.equal(reply('mode=search','POST').status,405);assert.equal(reply('mode=unknown').status,400);});

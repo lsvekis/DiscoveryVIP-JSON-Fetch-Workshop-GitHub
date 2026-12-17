@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "urls": [
+        "samples/orders.json",
+        "samples/products.json"
+      ]
+    },
+    "variant": "main",
+    "expected": [
+      {
+        "order": 101,
+        "title": "Notebook"
+      },
+      {
+        "order": 102,
+        "title": "Pencil"
+      }
+    ],
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/orders.json",
+      "samples/products.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "urls": [
+        "samples/orders.json",
+        "samples/products.json"
+      ]
+    },
+    "variant": "alternate",
+    "expected": [
+      {
+        "order": 103,
+        "title": "Lamp"
+      }
+    ],
+    "requestCount": 2,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/orders.json",
+      "samples/products.json"
+    ]
+  }
+]

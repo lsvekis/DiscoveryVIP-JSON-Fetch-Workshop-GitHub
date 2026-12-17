@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "name": "Maya",
+      "preferences": {
+        "theme": "light"
+      }
+    },
+    "variant": "main",
+    "expected": {
+      "name": "Maya",
+      "preferences": {
+        "theme": "dark"
+      }
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "name": "Lin",
+      "preferences": {
+        "theme": "blue"
+      }
+    },
+    "variant": "alternate",
+    "expected": {
+      "name": "Lin",
+      "preferences": {
+        "theme": "dark"
+      }
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

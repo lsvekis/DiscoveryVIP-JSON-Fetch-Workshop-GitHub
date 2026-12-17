@@ -1,0 +1,91 @@
+[
+  {
+    "label": "Main example",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "variant": "main",
+    "expected": 260,
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": [
+      {
+        "id": 5,
+        "title": "Lamp",
+        "price": 25,
+        "stock": 1,
+        "category": "desk",
+        "tags": [
+          "light"
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Case",
+        "price": 9,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "variant": "alternate",
+    "expected": 25,
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Edge case 1",
+    "input": [],
+    "variant": "main",
+    "expected": 0,
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

@@ -1,0 +1,4525 @@
+[
+  {
+    "id": 1,
+    "module": 0,
+    "title": "Parse JSON text",
+    "objective": "Turn JSON text into a JavaScript value.",
+    "task": "Return JSON.parse(input).name instead of returning the raw input text.",
+    "solution": "async function exercise(input) {\n  return JSON.parse(input).name;\n}",
+    "starter": "async function exercise(input) {\n  return input;\n}",
+    "input": "{\"name\": \"Maya\"}",
+    "expected": "Maya",
+    "concept": "JSON.parse",
+    "explanation": "JSON is a text format. JSON.parse reads valid JSON text and returns the represented JavaScript value. A string containing braces is not already an object.",
+    "challenge": "Try a number or boolean inside valid JSON and inspect the resulting type.",
+    "patch": {
+      "old": "return input;",
+      "new": "return JSON.parse(input).name;"
+    },
+    "moduleTitle": "Read JSON with confidence",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return JSON.parse(input).name instead of returning the raw input text.",
+      "JSON.parse(input) returns an object. Then read its name property.",
+      "Use return JSON.parse(input).name;"
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": "{\"name\": \"Maya\"}",
+        "variant": "main",
+        "expected": "Maya",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": "{\"name\": \"Lin\"}",
+        "variant": "alternate",
+        "expected": "Lin",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "JSON is a text format.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Maya\"",
+    "walkthrough": [
+      "JSON is a text format. JSON.parse reads valid JSON text and returns the represented JavaScript value. A string containing braces is not already an object.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 2,
+    "module": 0,
+    "title": "Read a nested property",
+    "objective": "Follow the object shape to a nested value.",
+    "task": "Read address.city instead of address.",
+    "solution": "async function exercise(input) {\n  return input.address.city;\n}",
+    "starter": "async function exercise(input) {\n  return input.address;\n}",
+    "input": {
+      "id": 7,
+      "name": "Maya",
+      "address": {
+        "city": "Toronto"
+      },
+      "display-name": "Maya C",
+      "credits": 0,
+      "nickname": null
+    },
+    "expected": "Toronto",
+    "concept": "Nested objects",
+    "explanation": "The address property contains another object. A second dot selects city inside it. Read the input shape before guessing a property path.",
+    "challenge": "Try a different city in the input.",
+    "patch": {
+      "old": "input.address",
+      "new": "input.address.city"
+    },
+    "moduleTitle": "Read JSON with confidence",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read address.city instead of address.",
+      "Find this starter operation: input.address",
+      "Replace it with: input.address.city."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "id": 7,
+          "name": "Maya",
+          "address": {
+            "city": "Toronto"
+          },
+          "display-name": "Maya C",
+          "credits": 0,
+          "nickname": null
+        },
+        "variant": "main",
+        "expected": "Toronto",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "id": 7,
+          "name": "Lin",
+          "address": {
+            "city": "Ottawa"
+          },
+          "display-name": "Maya C",
+          "credits": 4,
+          "nickname": null
+        },
+        "variant": "alternate",
+        "expected": "Ottawa",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The address property contains another object."
+    ],
+    "correct": 1,
+    "expectedText": "\"Toronto\"",
+    "walkthrough": [
+      "The address property contains another object. A second dot selects city inside it. Read the input shape before guessing a property path.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 3,
+    "module": 0,
+    "title": "Use a key with punctuation",
+    "objective": "Read a property whose name is not a dot identifier.",
+    "task": "Use the display-name key instead of name.",
+    "solution": "async function exercise(input) {\n  return input[\"display-name\"];\n}",
+    "starter": "async function exercise(input) {\n  return input[\"name\"];\n}",
+    "input": {
+      "id": 7,
+      "name": "Maya",
+      "address": {
+        "city": "Toronto"
+      },
+      "display-name": "Maya C",
+      "credits": 0,
+      "nickname": null
+    },
+    "expected": "Maya C",
+    "concept": "Bracket notation",
+    "explanation": "Bracket notation accepts a string key, including hyphens and spaces. input.display-name would be interpreted as subtraction.",
+    "challenge": "Add a field named favorite color and read it.",
+    "patch": {
+      "old": "input[\"name\"]",
+      "new": "input[\"display-name\"]"
+    },
+    "moduleTitle": "Read JSON with confidence",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use the display-name key instead of name.",
+      "Find this starter operation: input[\"name\"]",
+      "Replace it with: input[\"display-name\"]."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "id": 7,
+          "name": "Maya",
+          "address": {
+            "city": "Toronto"
+          },
+          "display-name": "Maya C",
+          "credits": 0,
+          "nickname": null
+        },
+        "variant": "main",
+        "expected": "Maya C",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "name": "Lin",
+          "display-name": "L. Park"
+        },
+        "variant": "alternate",
+        "expected": "L. Park",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Bracket notation accepts a string key, including hyphens and spaces.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Maya C\"",
+    "walkthrough": [
+      "Bracket notation accepts a string key, including hyphens and spaces. input.display-name would be interpreted as subtraction.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 4,
+    "module": 0,
+    "title": "Keep a valid zero",
+    "objective": "Use a default without replacing zero.",
+    "task": "Replace || with ??.",
+    "solution": "async function exercise(input) {\n  return input.credits ?? 10;\n}",
+    "starter": "async function exercise(input) {\n  return input.credits || 10;\n}",
+    "input": {
+      "credits": 0
+    },
+    "expected": 0,
+    "concept": "Nullish defaults",
+    "explanation": "Nullish coalescing uses the default only for null or undefined. || also treats zero, false and empty strings as absent, which can destroy valid data.",
+    "challenge": "Try null, 0 and 4 and predict the result.",
+    "patch": {
+      "old": "input.credits || 10",
+      "new": "input.credits ?? 10"
+    },
+    "moduleTitle": "Read JSON with confidence",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Replace || with ??.",
+      "Find this starter operation: input.credits || 10",
+      "Replace it with: input.credits ?? 10."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "credits": 0
+        },
+        "variant": "main",
+        "expected": 0,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "credits": null
+        },
+        "variant": "alternate",
+        "expected": 10,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Nullish coalescing uses the default only for null or undefined."
+    ],
+    "correct": 1,
+    "expectedText": "0",
+    "walkthrough": [
+      "Nullish coalescing uses the default only for null or undefined. || also treats zero, false and empty strings as absent, which can destroy valid data.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 5,
+    "module": 0,
+    "title": "Recognize a JSON array",
+    "objective": "Count array items rather than object properties.",
+    "task": "Read input.length instead of input.count.",
+    "solution": "async function exercise(input) {\n  return input.length;\n}",
+    "starter": "async function exercise(input) {\n  return input.count;\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": 4,
+    "concept": "Arrays",
+    "explanation": "A JSON array becomes a JavaScript array. Its length counts items; a made-up count property does not exist unless the API actually supplied one.",
+    "challenge": "Try an empty array.",
+    "patch": {
+      "old": "input.count",
+      "new": "input.length"
+    },
+    "moduleTitle": "Read JSON with confidence",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read input.length instead of input.count.",
+      "Find this starter operation: input.count",
+      "Replace it with: input.length."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": 4,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": 2,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Edge case 1",
+        "input": [],
+        "variant": "main",
+        "expected": 0,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A JSON array becomes a JavaScript array.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "4",
+    "walkthrough": [
+      "A JSON array becomes a JavaScript array. Its length counts items; a made-up count property does not exist unless the API actually supplied one.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 6,
+    "module": 1,
+    "title": "Choose just the titles",
+    "objective": "Create a useful list from product records.",
+    "task": "Return product.title rather than the whole product.",
+    "solution": "async function exercise(input) {\n  return input.map(product => product.title);\n}",
+    "starter": "async function exercise(input) {\n  return input.map(product => product);\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": [
+      "Notebook",
+      "Bottle",
+      "Pencil",
+      "Bag"
+    ],
+    "concept": "map",
+    "explanation": "map makes one result for every item. Selecting a field produces a small list suitable for labels or menus without changing the source records.",
+    "challenge": "Return an array of objects with title and price.",
+    "patch": {
+      "old": "product => product",
+      "new": "product => product.title"
+    },
+    "moduleTitle": "Transform a JSON collection",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return product.title rather than the whole product.",
+      "Find this starter operation: product => product",
+      "Replace it with: product => product.title."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": [
+          "Notebook",
+          "Bottle",
+          "Pencil",
+          "Bag"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          "Lamp",
+          "Case"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "map makes one result for every item."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"Notebook\",\n  \"Bottle\",\n  \"Pencil\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "map makes one result for every item. Selecting a field produces a small list suitable for labels or menus without changing the source records.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 7,
+    "module": 1,
+    "title": "Keep available products",
+    "objective": "Filter records using a numeric condition.",
+    "task": "Keep stock > 0 rather than stock === 0.",
+    "solution": "async function exercise(input) {\n  return input.filter(product => product.stock > 0).map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  return input.filter(product => product.stock === 0).map(p => p.title);\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": [
+      "Notebook",
+      "Pencil",
+      "Bag"
+    ],
+    "concept": "filter",
+    "explanation": "filter keeps records for which the callback is true. Checking a numeric stock field is different from simply checking that the field exists.",
+    "challenge": "Use a minimum of five items in stock.",
+    "patch": {
+      "old": "product.stock === 0",
+      "new": "product.stock > 0"
+    },
+    "moduleTitle": "Transform a JSON collection",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Keep stock > 0 rather than stock === 0.",
+      "Find this starter operation: product.stock === 0",
+      "Replace it with: product.stock > 0."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": [
+          "Notebook",
+          "Pencil",
+          "Bag"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          "Lamp"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "filter keeps records for which the callback is true.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[\n  \"Notebook\",\n  \"Pencil\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "filter keeps records for which the callback is true. Checking a numeric stock field is different from simply checking that the field exists.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 8,
+    "module": 1,
+    "title": "Sort numbers numerically",
+    "objective": "Sort prices with a comparator and preserve input order.",
+    "task": "Use a.price - b.price instead of b.price - a.price.",
+    "solution": "async function exercise(input) {\n  return [...input].sort((a, b) => a.price - b.price).map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  return [...input].sort((a, b) => b.price - a.price).map(p => p.title);\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": [
+      "Pencil",
+      "Notebook",
+      "Bottle",
+      "Bag"
+    ],
+    "concept": "sort",
+    "explanation": "A numeric comparator returns a negative value when a should come first. Copy the array before sort because sort mutates the array it receives.",
+    "challenge": "Sort descending, then add a tie-breaker for equal prices.",
+    "patch": {
+      "old": "b.price - a.price",
+      "new": "a.price - b.price"
+    },
+    "moduleTitle": "Transform a JSON collection",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use a.price - b.price instead of b.price - a.price.",
+      "Find this starter operation: b.price - a.price",
+      "Replace it with: a.price - b.price."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": [
+          "Pencil",
+          "Notebook",
+          "Bottle",
+          "Bag"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          "Case",
+          "Lamp"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "A numeric comparator returns a negative value when a should come first."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"Pencil\",\n  \"Notebook\",\n  \"Bottle\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "A numeric comparator returns a negative value when a should come first. Copy the array before sort because sort mutates the array it receives.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 9,
+    "module": 1,
+    "title": "Calculate inventory value",
+    "objective": "Combine fields before accumulating a total.",
+    "task": "Multiply price by stock instead of only adding price.",
+    "solution": "async function exercise(input) {\n  return input.reduce((sum, p) => sum + p.price * p.stock, 0);\n}",
+    "starter": "async function exercise(input) {\n  return input.reduce((sum, p) => sum + p.price, 0);\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": 260,
+    "concept": "reduce",
+    "explanation": "Each product contributes price × available stock. reduce carries the running sum and starts at zero. This is an arithmetic exercise, not a financial accounting system.",
+    "challenge": "Predict the result if the notebook stock changes to one.",
+    "patch": {
+      "old": "sum + p.price",
+      "new": "sum + p.price * p.stock"
+    },
+    "moduleTitle": "Transform a JSON collection",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Multiply price by stock instead of only adding price.",
+      "Find this starter operation: sum + p.price",
+      "Replace it with: sum + p.price * p.stock."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": 260,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": 25,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Edge case 1",
+        "input": [],
+        "variant": "main",
+        "expected": 0,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Each product contributes price × available stock.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "260",
+    "walkthrough": [
+      "Each product contributes price × available stock. reduce carries the running sum and starts at zero. This is an arithmetic exercise, not a financial accounting system.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 10,
+    "module": 1,
+    "title": "Flatten and deduplicate tags",
+    "objective": "Combine nested arrays and remove repeated values.",
+    "task": "Use flatMap rather than map.",
+    "solution": "async function exercise(input) {\n  return [...new Set(input.flatMap(p => p.tags))];\n}",
+    "starter": "async function exercise(input) {\n  return [...new Set(input.map(p => p.tags))];\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Notebook",
+        "price": 9,
+        "stock": 12,
+        "category": "desk",
+        "tags": [
+          "paper",
+          "study"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Bottle",
+        "price": 18,
+        "stock": 0,
+        "category": "travel",
+        "tags": [
+          "reuse",
+          "study"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Pencil",
+        "price": 3,
+        "stock": 8,
+        "category": "desk",
+        "tags": [
+          "draw",
+          "paper"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Bag",
+        "price": 32,
+        "stock": 4,
+        "category": "travel",
+        "tags": [
+          "carry"
+        ]
+      }
+    ],
+    "expected": [
+      "paper",
+      "study",
+      "reuse",
+      "draw",
+      "carry"
+    ],
+    "concept": "flatMap and Set",
+    "explanation": "flatMap produces one flat tag list. Set removes repeated primitive strings while preserving first appearance order. A Set of arrays would compare array identities instead.",
+    "challenge": "Return the unique tags in alphabetical order.",
+    "patch": {
+      "old": "input.map(p => p.tags)",
+      "new": "input.flatMap(p => p.tags)"
+    },
+    "moduleTitle": "Transform a JSON collection",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use flatMap rather than map.",
+      "Find this starter operation: input.map(p => p.tags)",
+      "Replace it with: input.flatMap(p => p.tags)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Notebook",
+            "price": 9,
+            "stock": 12,
+            "category": "desk",
+            "tags": [
+              "paper",
+              "study"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Bottle",
+            "price": 18,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "reuse",
+              "study"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Pencil",
+            "price": 3,
+            "stock": 8,
+            "category": "desk",
+            "tags": [
+              "draw",
+              "paper"
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Bag",
+            "price": 32,
+            "stock": 4,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "main",
+        "expected": [
+          "paper",
+          "study",
+          "reuse",
+          "draw",
+          "carry"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 5,
+            "title": "Lamp",
+            "price": 25,
+            "stock": 1,
+            "category": "desk",
+            "tags": [
+              "light"
+            ]
+          },
+          {
+            "id": 6,
+            "title": "Case",
+            "price": 9,
+            "stock": 0,
+            "category": "travel",
+            "tags": [
+              "carry"
+            ]
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          "light",
+          "carry"
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "flatMap produces one flat tag list."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"paper\",\n  \"study\",\n  \"reuse\",\n  \"draw\",\n  \"carry\"\n]",
+    "walkthrough": [
+      "flatMap produces one flat tag list. Set removes repeated primitive strings while preserving first appearance order. A Set of arrays would compare array identities instead.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 11,
+    "module": 2,
+    "title": "Serialize a value",
+    "objective": "Produce JSON text from a JavaScript object.",
+    "task": "Return JSON.stringify(input) instead of String(input).",
+    "solution": "async function exercise(input) {\n  return JSON.stringify(input);\n}",
+    "starter": "async function exercise(input) {\n  return String(input);\n}",
+    "input": {
+      "name": "Maya",
+      "active": true
+    },
+    "expected": "{\"name\":\"Maya\",\"active\":true}",
+    "concept": "JSON.stringify",
+    "explanation": "String(object) is usually a generic label. JSON.stringify represents its supported data as JSON text, suitable for a file or request body.",
+    "challenge": "Parse the returned text to verify the round trip.",
+    "patch": {
+      "old": "String(input)",
+      "new": "JSON.stringify(input)"
+    },
+    "moduleTitle": "Create and copy JSON",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return JSON.stringify(input) instead of String(input).",
+      "Find this starter operation: String(input)",
+      "Replace it with: JSON.stringify(input)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "name": "Maya",
+          "active": true
+        },
+        "variant": "main",
+        "expected": "{\"name\":\"Maya\",\"active\":true}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "name": "Lin",
+          "active": false
+        },
+        "variant": "alternate",
+        "expected": "{\"name\":\"Lin\",\"active\":false}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "String(object) is usually a generic label.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"{\\\"name\\\":\\\"Maya\\\",\\\"active\\\":true}\"",
+    "walkthrough": [
+      "String(object) is usually a generic label. JSON.stringify represents its supported data as JSON text, suitable for a file or request body.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 12,
+    "module": 2,
+    "title": "Select public fields",
+    "objective": "Build an explicit output object.",
+    "task": "Return only id and name instead of spreading all input fields.",
+    "solution": "async function exercise(input) {\n  return { id: input.id, name: input.name };\n}",
+    "starter": "async function exercise(input) {\n  return { ...input };\n}",
+    "input": {
+      "id": 7,
+      "name": "Maya",
+      "token": "DEMO_ONLY"
+    },
+    "expected": {
+      "id": 7,
+      "name": "Maya"
+    },
+    "concept": "Field selection",
+    "explanation": "Explicit fields prevent accidental inclusion of additional input properties. This is data shaping, not a substitute for server authorization.",
+    "challenge": "Add a public displayLabel without exposing the demo token.",
+    "patch": {
+      "old": "{ ...input }",
+      "new": "{ id: input.id, name: input.name }"
+    },
+    "moduleTitle": "Create and copy JSON",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return only id and name instead of spreading all input fields.",
+      "Find this starter operation: { ...input }",
+      "Replace it with: { id: input.id, name: input.name }."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "id": 7,
+          "name": "Maya",
+          "token": "DEMO_ONLY"
+        },
+        "variant": "main",
+        "expected": {
+          "id": 7,
+          "name": "Maya"
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "id": 8,
+          "name": "Lin",
+          "token": "ALSO_DEMO"
+        },
+        "variant": "alternate",
+        "expected": {
+          "id": 8,
+          "name": "Lin"
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Explicit fields prevent accidental inclusion of additional input properties."
+    ],
+    "correct": 1,
+    "expectedText": "{\n  \"id\": 7,\n  \"name\": \"Maya\"\n}",
+    "walkthrough": [
+      "Explicit fields prevent accidental inclusion of additional input properties. This is data shaping, not a substitute for server authorization.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 13,
+    "module": 2,
+    "title": "Make JSON readable",
+    "objective": "Format JSON with a two-space indentation.",
+    "task": "Add null, 2 as JSON.stringify arguments.",
+    "solution": "async function exercise(input) {\n  return JSON.stringify(input, null, 2);\n}",
+    "starter": "async function exercise(input) {\n  return JSON.stringify(input);\n}",
+    "input": {
+      "theme": "light",
+      "size": 2
+    },
+    "expected": "{\n  \"theme\": \"light\",\n  \"size\": 2\n}",
+    "concept": "Pretty JSON",
+    "explanation": "The third argument supplies indentation. Whitespace changes readability, not the represented values. The null second argument means no replacer is used.",
+    "challenge": "Try four-space indentation.",
+    "patch": {
+      "old": "JSON.stringify(input)",
+      "new": "JSON.stringify(input, null, 2)"
+    },
+    "moduleTitle": "Create and copy JSON",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Add null, 2 as JSON.stringify arguments.",
+      "Find this starter operation: JSON.stringify(input)",
+      "Replace it with: JSON.stringify(input, null, 2)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "theme": "light",
+          "size": 2
+        },
+        "variant": "main",
+        "expected": "{\n  \"theme\": \"light\",\n  \"size\": 2\n}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "theme": "dark",
+          "size": 1
+        },
+        "variant": "alternate",
+        "expected": "{\n  \"theme\": \"dark\",\n  \"size\": 1\n}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "The third argument supplies indentation.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"{\\n  \\\"theme\\\": \\\"light\\\",\\n  \\\"size\\\": 2\\n}\"",
+    "walkthrough": [
+      "The third argument supplies indentation. Whitespace changes readability, not the represented values. The null second argument means no replacer is used.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 14,
+    "module": 2,
+    "title": "Exclude a field while serializing",
+    "objective": "Use a replacer to omit a named property.",
+    "task": "Return undefined for key token instead of returning value.",
+    "solution": "async function exercise(input) {\n  return JSON.stringify(input, (key, value) => key === \"token\" ? undefined : value);\n}",
+    "starter": "async function exercise(input) {\n  return JSON.stringify(input, (key, value) => key === \"token\" ? value : value);\n}",
+    "input": {
+      "name": "Maya",
+      "token": "DEMO_ONLY"
+    },
+    "expected": "{\"name\":\"Maya\"}",
+    "concept": "Stringify replacer",
+    "explanation": "For object properties, a replacer result of undefined omits that property. Array elements behave differently and can become null; do not assume omission works the same for every structure.",
+    "challenge": "Try a nested object containing a token key.",
+    "patch": {
+      "old": "key === \"token\" ? value : value",
+      "new": "key === \"token\" ? undefined : value"
+    },
+    "moduleTitle": "Create and copy JSON",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return undefined for key token instead of returning value.",
+      "Find this starter operation: key === \"token\" ? value : value",
+      "Replace it with: key === \"token\" ? undefined : value."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "name": "Maya",
+          "token": "DEMO_ONLY"
+        },
+        "variant": "main",
+        "expected": "{\"name\":\"Maya\"}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "name": "Lin",
+          "token": "DEMO"
+        },
+        "variant": "alternate",
+        "expected": "{\"name\":\"Lin\"}",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "For object properties, a replacer result of undefined omits that property."
+    ],
+    "correct": 1,
+    "expectedText": "\"{\\\"name\\\":\\\"Maya\\\"}\"",
+    "walkthrough": [
+      "For object properties, a replacer result of undefined omits that property. Array elements behave differently and can become null; do not assume omission works the same for every structure.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 15,
+    "module": 2,
+    "title": "Copy JSON-compatible data",
+    "objective": "Change a nested value without mutating the input.",
+    "task": "Deep-copy the JSON-compatible input before editing it.",
+    "solution": "async function exercise(input) {\n  const copy = JSON.parse(JSON.stringify(input));\n  copy.preferences.theme = \"dark\";\n  return copy;\n}",
+    "starter": "async function exercise(input) {\n  const copy = { ...input };\n  copy.preferences.theme = \"dark\";\n  return copy;\n}",
+    "input": {
+      "name": "Maya",
+      "preferences": {
+        "theme": "light"
+      }
+    },
+    "expected": {
+      "name": "Maya",
+      "preferences": {
+        "theme": "dark"
+      }
+    },
+    "concept": "JSON round trip",
+    "explanation": "A shallow spread retains nested references. A JSON round trip copies this JSON-compatible example, but it is not a general clone for Dates, undefined, BigInt or cycles.",
+    "challenge": "Compare this exercise with structuredClone on a Date.",
+    "patch": {
+      "old": "const copy = { ...input };",
+      "new": "const copy = JSON.parse(JSON.stringify(input));"
+    },
+    "moduleTitle": "Create and copy JSON",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Deep-copy the JSON-compatible input before editing it.",
+      "Find this starter operation: const copy = { ...input };",
+      "Replace it with: const copy = JSON.parse(JSON.stringify(input));."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "name": "Maya",
+          "preferences": {
+            "theme": "light"
+          }
+        },
+        "variant": "main",
+        "expected": {
+          "name": "Maya",
+          "preferences": {
+            "theme": "dark"
+          }
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "name": "Lin",
+          "preferences": {
+            "theme": "blue"
+          }
+        },
+        "variant": "alternate",
+        "expected": {
+          "name": "Lin",
+          "preferences": {
+            "theme": "dark"
+          }
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A shallow spread retains nested references.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "{\n  \"name\": \"Maya\",\n  \"preferences\": {\n    \"theme\": \"dark\"\n  }\n}",
+    "walkthrough": [
+      "A shallow spread retains nested references. A JSON round trip copies this JSON-compatible example, but it is not a general clone for Dates, undefined, BigInt or cycles.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 16,
+    "module": 3,
+    "title": "Check for an array",
+    "objective": "Return a safe empty list for an unexpected shape.",
+    "task": "Use Array.isArray(input) instead of typeof input === \"object\".",
+    "solution": "async function exercise(input) {\n  return Array.isArray(input) ? input : [];\n}",
+    "starter": "async function exercise(input) {\n  return typeof input === \"object\" ? input : [];\n}",
+    "input": {
+      "message": "not a list"
+    },
+    "expected": [],
+    "concept": "Shape checks",
+    "explanation": "Arrays and plain objects both have typeof object. Array.isArray asks the specific question before code tries an array method.",
+    "challenge": "Try null and an empty array.",
+    "patch": {
+      "old": "typeof input === \"object\"",
+      "new": "Array.isArray(input)"
+    },
+    "moduleTitle": "Validate before using data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use Array.isArray(input) instead of typeof input === \"object\".",
+      "Find this starter operation: typeof input === \"object\"",
+      "Replace it with: Array.isArray(input)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "message": "not a list"
+        },
+        "variant": "main",
+        "expected": [],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 2
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          {
+            "id": 2
+          }
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Arrays and plain objects both have typeof object."
+    ],
+    "correct": 1,
+    "expectedText": "[]",
+    "walkthrough": [
+      "Arrays and plain objects both have typeof object. Array.isArray asks the specific question before code tries an array method.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 17,
+    "module": 3,
+    "title": "Check presence without losing zero",
+    "objective": "Require a property, not a truthy value.",
+    "task": "Use Object.hasOwn(input, \"score\") instead of Boolean(input.score).",
+    "solution": "async function exercise(input) {\n  return Object.hasOwn(input, \"score\");\n}",
+    "starter": "async function exercise(input) {\n  return Boolean(input.score);\n}",
+    "input": {
+      "score": 0
+    },
+    "expected": true,
+    "concept": "Property presence",
+    "explanation": "A score of zero is present even though it is falsy. Presence, nullability, type and range are separate validation decisions.",
+    "challenge": "Also check that a present score is a finite number.",
+    "patch": {
+      "old": "Boolean(input.score)",
+      "new": "Object.hasOwn(input, \"score\")"
+    },
+    "moduleTitle": "Validate before using data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use Object.hasOwn(input, \"score\") instead of Boolean(input.score).",
+      "Find this starter operation: Boolean(input.score)",
+      "Replace it with: Object.hasOwn(input, \"score\")."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "score": 0
+        },
+        "variant": "main",
+        "expected": true,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {},
+        "variant": "alternate",
+        "expected": false,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A score of zero is present even though it is falsy.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "true",
+    "walkthrough": [
+      "A score of zero is present even though it is falsy. Presence, nullability, type and range are separate validation decisions.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 18,
+    "module": 3,
+    "title": "Handle malformed JSON",
+    "objective": "Catch a parser error and return useful feedback.",
+    "task": "Return \"Invalid JSON\" from the catch block.",
+    "solution": "async function exercise(input) {\n  try { return JSON.parse(input); }\n  catch { return \"Invalid JSON\"; }\n}",
+    "starter": "async function exercise(input) {\n  try { return JSON.parse(input); }\n  catch { return \"All good\"; }\n}",
+    "input": "{\"name\":\"Maya\",}",
+    "expected": "Invalid JSON",
+    "concept": "try and catch",
+    "explanation": "JSON requires valid quoted keys and forbids trailing commas. Catch the parse failure; do not silently claim that a malformed document was read.",
+    "challenge": "Try valid JSON null and compare it with invalid JSON.",
+    "patch": {
+      "old": "return \"All good\";",
+      "new": "return \"Invalid JSON\";"
+    },
+    "moduleTitle": "Validate before using data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return \"Invalid JSON\" from the catch block.",
+      "Find this starter operation: return \"All good\";",
+      "Replace it with: return \"Invalid JSON\";."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": "{\"name\":\"Maya\",}",
+        "variant": "main",
+        "expected": "Invalid JSON",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": "{\"name\":\"Lin\"}",
+        "variant": "alternate",
+        "expected": {
+          "name": "Lin"
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "JSON requires valid quoted keys and forbids trailing commas."
+    ],
+    "correct": 1,
+    "expectedText": "\"Invalid JSON\"",
+    "walkthrough": [
+      "JSON requires valid quoted keys and forbids trailing commas. Catch the parse failure; do not silently claim that a malformed document was read.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 19,
+    "module": 3,
+    "title": "Distinguish numbers from numeric text",
+    "objective": "Validate finite numeric JSON values.",
+    "task": "Use typeof plus Number.isFinite, not coercion.",
+    "solution": "async function exercise(input) {\n  return typeof input.amount === \"number\" && Number.isFinite(input.amount);\n}",
+    "starter": "async function exercise(input) {\n  return Number.isFinite(Number(input.amount));\n}",
+    "input": {
+      "amount": "12"
+    },
+    "expected": false,
+    "concept": "Strict numeric checks",
+    "explanation": "Coercion can make strings and null look numeric. If the contract requires a JSON number, test the original type before deciding how to accept it.",
+    "challenge": "Try null, zero and a negative number.",
+    "patch": {
+      "old": "Number.isFinite(Number(input.amount))",
+      "new": "typeof input.amount === \"number\" && Number.isFinite(input.amount)"
+    },
+    "moduleTitle": "Validate before using data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use typeof plus Number.isFinite, not coercion.",
+      "Find this starter operation: Number.isFinite(Number(input.amount))",
+      "Replace it with: typeof input.amount === \"number\" && Number.isFinite(input.amount)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "amount": "12"
+        },
+        "variant": "main",
+        "expected": false,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "amount": 0
+        },
+        "variant": "alternate",
+        "expected": true,
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Coercion can make strings and null look numeric.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "false",
+    "walkthrough": [
+      "Coercion can make strings and null look numeric. If the contract requires a JSON number, test the original type before deciding how to accept it.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 20,
+    "module": 3,
+    "title": "Validate every record",
+    "objective": "Keep only records with a title and a numeric price.",
+    "task": "Require both the title and the numeric price conditions.",
+    "solution": "async function exercise(input) {\n  return input.filter(p => typeof p.title === \"string\" && p.title.trim() !== \"\" && typeof p.price === \"number\").map(p => p.id);\n}",
+    "starter": "async function exercise(input) {\n  return input.filter(p => typeof p.title === \"string\").map(p => p.id);\n}",
+    "input": [
+      {
+        "id": 1,
+        "title": "Pen",
+        "price": 3
+      },
+      {
+        "id": 2,
+        "title": "",
+        "price": 4
+      },
+      {
+        "id": 3,
+        "title": "Book",
+        "price": "9"
+      }
+    ],
+    "expected": [
+      1
+    ],
+    "concept": "Record contracts",
+    "explanation": "Check fields before using them. Here a nonblank title and JSON numeric price are required; a numeric-looking string is deliberately rejected.",
+    "challenge": "Add a nonnegative-price rule and a new failing test.",
+    "patch": {
+      "old": "typeof p.title === \"string\"",
+      "new": "typeof p.title === \"string\" && p.title.trim() !== \"\" && typeof p.price === \"number\""
+    },
+    "moduleTitle": "Validate before using data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Require both the title and the numeric price conditions.",
+      "Find this starter operation: typeof p.title === \"string\"",
+      "Replace it with: typeof p.title === \"string\" && p.title.trim() !== \"\" && typeof p.price === \"number\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": [
+          {
+            "id": 1,
+            "title": "Pen",
+            "price": 3
+          },
+          {
+            "id": 2,
+            "title": "",
+            "price": 4
+          },
+          {
+            "id": 3,
+            "title": "Book",
+            "price": "9"
+          }
+        ],
+        "variant": "main",
+        "expected": [
+          1
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": [
+          {
+            "id": 9,
+            "title": "Case",
+            "price": 0
+          },
+          {
+            "id": 10,
+            "title": "No price"
+          }
+        ],
+        "variant": "alternate",
+        "expected": [
+          9
+        ],
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Check fields before using them."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  1\n]",
+    "walkthrough": [
+      "Check fields before using them. Here a nonblank title and JSON numeric price are required; a numeric-looking string is deliberately rejected.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 21,
+    "module": 4,
+    "title": "Fetch your first JSON file",
+    "objective": "Await the request and then the JSON body.",
+    "task": "Read data.name instead of returning the Response object.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const data = await response.json();\n  return data.name;\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const data = await response.json();\n  return response;\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": "Maya",
+    "concept": "Two asynchronous steps",
+    "explanation": "fetch resolves to a Response, not directly to parsed JSON. response.json reads and parses the body asynchronously. The request inspector shows the actual HTTP request.",
+    "challenge": "Change the URL to the alternate profile file.",
+    "patch": {
+      "old": "return response;",
+      "new": "return data.name;"
+    },
+    "moduleTitle": "Make your first fetch requests",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read data.name instead of returning the Response object.",
+      "Find this starter operation: return response;",
+      "Replace it with: return data.name;."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": "Maya",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": "Lin",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "fetch resolves to a Response, not directly to parsed JSON.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Maya\"",
+    "walkthrough": [
+      "fetch resolves to a Response, not directly to parsed JSON. response.json reads and parses the body asynchronously. The request inspector shows the actual HTTP request.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 22,
+    "module": 4,
+    "title": "Fetch a collection of titles",
+    "objective": "Process a fetched array after parsing it.",
+    "task": "Map to p.title rather than p.id.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const products = await response.json();\n  return products.map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const products = await response.json();\n  return products.map(p => p.id);\n}",
+    "input": {
+      "url": "samples/products.json"
+    },
+    "expected": [
+      "Notebook",
+      "Bottle",
+      "Pencil",
+      "Bag"
+    ],
+    "concept": "Fetch then map",
+    "explanation": "The same array methods work after JSON parsing. The response body and the array are different objects with different methods.",
+    "challenge": "Filter in-stock titles before returning them.",
+    "patch": {
+      "old": "p => p.id",
+      "new": "p => p.title"
+    },
+    "moduleTitle": "Make your first fetch requests",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Map to p.title rather than p.id.",
+      "Find this starter operation: p => p.id",
+      "Replace it with: p => p.title."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json"
+        },
+        "variant": "main",
+        "expected": [
+          "Notebook",
+          "Bottle",
+          "Pencil",
+          "Bag"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json"
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lamp",
+          "Case"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The same array methods work after JSON parsing."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"Notebook\",\n  \"Bottle\",\n  \"Pencil\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "The same array methods work after JSON parsing. The response body and the array are different objects with different methods.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 23,
+    "module": 4,
+    "title": "Check an HTTP failure",
+    "objective": "Handle a missing file using response.ok.",
+    "task": "Throw on !response.ok instead of response.ok.",
+    "solution": "async function exercise(input) {\n  try {\n    const response = await fetch(input.url);\n    if (!response.ok) throw Error(\"HTTP \" + response.status);\n    return \"Loaded\";\n  } catch (error) { return error.message; }\n}",
+    "starter": "async function exercise(input) {\n  try {\n    const response = await fetch(input.url);\n    if (response.ok) throw Error(\"HTTP \" + response.status);\n    return \"Loaded\";\n  } catch (error) { return error.message; }\n}",
+    "input": {
+      "url": "samples/missing.json"
+    },
+    "expected": "HTTP 404",
+    "concept": "HTTP status",
+    "explanation": "fetch does not reject just because an HTTP response is 404. Inspect ok or status before treating its body as a successful API response.",
+    "challenge": "Try a valid profile URL and predict the result.",
+    "patch": {
+      "old": "if (response.ok)",
+      "new": "if (!response.ok)"
+    },
+    "moduleTitle": "Make your first fetch requests",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Throw on !response.ok instead of response.ok.",
+      "Find this starter operation: if (response.ok)",
+      "Replace it with: if (!response.ok)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/missing.json"
+        },
+        "variant": "main",
+        "expected": "HTTP 404",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/missing.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": "Loaded",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "fetch does not reject just because an HTTP response is 404.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"HTTP 404\"",
+    "walkthrough": [
+      "fetch does not reject just because an HTTP response is 404. Inspect ok or status before treating its body as a successful API response.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 24,
+    "module": 4,
+    "title": "Encode a path segment",
+    "objective": "Request a filename containing a space.",
+    "task": "Use encodeURIComponent(input.name) rather than a fixed wrong filename.",
+    "solution": "async function exercise(input) {\n  const url = \"samples/\" + encodeURIComponent(input.name);\n  const response = await fetch(url);\n  if (!response.ok) throw Error(\"HTTP \" + response.status);\n  return (await response.json()).message;\n}",
+    "starter": "async function exercise(input) {\n  const url = \"samples/\" + \"missing.json\";\n  const response = await fetch(url);\n  if (!response.ok) throw Error(\"HTTP \" + response.status);\n  return (await response.json()).message;\n}",
+    "input": {
+      "name": "space name.json"
+    },
+    "expected": "Encoded path works",
+    "concept": "URL encoding",
+    "explanation": "Encode a dynamic path segment rather than concatenating uncontrolled text into a URL. The actual included filename contains a space; the browser requests its encoded form.",
+    "challenge": "Inspect the %20 in the request URL.",
+    "patch": {
+      "old": "\"missing.json\"",
+      "new": "encodeURIComponent(input.name)"
+    },
+    "moduleTitle": "Make your first fetch requests",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use encodeURIComponent(input.name) rather than a fixed wrong filename.",
+      "Find this starter operation: \"missing.json\"",
+      "Replace it with: encodeURIComponent(input.name)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "name": "space name.json"
+        },
+        "variant": "main",
+        "expected": "Encoded path works",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/space name.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "name": "space name.json"
+        },
+        "variant": "alternate",
+        "expected": "Encoded path works",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/space name.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Encode a dynamic path segment rather than concatenating uncontrolled text into a URL."
+    ],
+    "correct": 1,
+    "expectedText": "\"Encoded path works\"",
+    "walkthrough": [
+      "Encode a dynamic path segment rather than concatenating uncontrolled text into a URL. The actual included filename contains a space; the browser requests its encoded form.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 25,
+    "module": 4,
+    "title": "Inspect the content type",
+    "objective": "Read a real response header before interpreting the body.",
+    "task": "Look for application/json, not text/html.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  return (response.headers.get(\"content-type\") || \"\").includes(\"application/json\");\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  return (response.headers.get(\"content-type\") || \"\").includes(\"text/html\");\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": true,
+    "concept": "Response headers",
+    "explanation": "Headers describe the response. A .json extension is not a guarantee of a correct content type; the included server configurations supply JSON MIME types.",
+    "challenge": "Try samples/plain.txt and compare its header.",
+    "patch": {
+      "old": "includes(\"text/html\")",
+      "new": "includes(\"application/json\")"
+    },
+    "moduleTitle": "Make your first fetch requests",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Look for application/json, not text/html.",
+      "Find this starter operation: includes(\"text/html\")",
+      "Replace it with: includes(\"application/json\")."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": true,
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/plain.txt"
+        },
+        "variant": "alternate",
+        "expected": false,
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/plain.txt"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Headers describe the response.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "true",
+    "walkthrough": [
+      "Headers describe the response. A .json extension is not a guarantee of a correct content type; the included server configurations supply JSON MIME types.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 26,
+    "module": 5,
+    "title": "Follow a dependent request",
+    "objective": "Use the first response to choose the next URL.",
+    "task": "Fetch index.featured instead of input.url a second time.",
+    "solution": "async function exercise(input) {\n  const index = await (await fetch(input.url)).json();\n  const person = await (await fetch(index.featured)).json();\n  return person.name;\n}",
+    "starter": "async function exercise(input) {\n  const index = await (await fetch(input.url)).json();\n  const person = await (await fetch(input.url)).json();\n  return person.name;\n}",
+    "input": {
+      "url": "samples/catalog.json"
+    },
+    "expected": "Maya",
+    "concept": "Dependent requests",
+    "explanation": "The second URL is data returned by the first request, so it must wait for that data. In a real app, validate any server-provided URL before following it. The lab limits requests to its own demo routes.",
+    "challenge": "Compare the two actual request URLs.",
+    "patch": {
+      "old": "fetch(input.url)).json();\n  return person.name",
+      "new": "fetch(index.featured)).json();\n  return person.name"
+    },
+    "moduleTitle": "Combine and filter fetched data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Fetch index.featured instead of input.url a second time.",
+      "Find this starter operation: fetch(input.url)).json();\n  return person.name",
+      "Replace it with: fetch(index.featured)).json();\n  return person.name."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/catalog.json"
+        },
+        "variant": "main",
+        "expected": "Maya",
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/catalog.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/catalog.json"
+        },
+        "variant": "alternate",
+        "expected": "Lin",
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/catalog.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The second URL is data returned by the first request, so it must wait for that data."
+    ],
+    "correct": 1,
+    "expectedText": "\"Maya\"",
+    "walkthrough": [
+      "The second URL is data returned by the first request, so it must wait for that data. In a real app, validate any server-provided URL before following it. The lab limits requests to its own demo routes.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 27,
+    "module": 5,
+    "title": "Load independent resources together",
+    "objective": "Use Promise.all when both inputs can load independently.",
+    "task": "Read the currency property from settings rather than theme.",
+    "solution": "async function exercise(input) {\n  const [person, settings] = await Promise.all(input.urls.map(async url => {\n    const response = await fetch(url);\n    return response.json();\n  }));\n  return person.name + \" / \" + settings.currency;\n}",
+    "starter": "async function exercise(input) {\n  const [person, settings] = await Promise.all(input.urls.map(async url => {\n    const response = await fetch(url);\n    return response.json();\n  }));\n  return person.name + \" / \" + settings.theme;\n}",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/settings.json"
+      ]
+    },
+    "expected": "Maya / CAD",
+    "concept": "Promise.all",
+    "explanation": "Both requests can start before either finishes. Promise.all preserves input order in the returned results; a rejection rejects the combined operation.",
+    "challenge": "Add an explicit ok check to each request.",
+    "patch": {
+      "old": "settings.theme",
+      "new": "settings.currency"
+    },
+    "moduleTitle": "Combine and filter fetched data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read the currency property from settings rather than theme.",
+      "Find this starter operation: settings.theme",
+      "Replace it with: settings.currency."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "urls": [
+            "samples/profile.json",
+            "samples/settings.json"
+          ]
+        },
+        "variant": "main",
+        "expected": "Maya / CAD",
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json",
+          "samples/settings.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "urls": [
+            "samples/profile.json",
+            "samples/settings.json"
+          ]
+        },
+        "variant": "alternate",
+        "expected": "Lin / USD",
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json",
+          "samples/settings.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Both requests can start before either finishes.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Maya / CAD\"",
+    "walkthrough": [
+      "Both requests can start before either finishes. Promise.all preserves input order in the returned results; a rejection rejects the combined operation.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 28,
+    "module": 5,
+    "title": "Search a fetched list",
+    "objective": "Filter the downloaded data with a normalized search term.",
+    "task": "Normalize the title before comparing with the lowercase query.",
+    "solution": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  const query = input.query.trim().toLowerCase();\n  return products.filter(p => p.title.toLowerCase().includes(query)).map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  const query = input.query.trim().toLowerCase();\n  return products.filter(p => p.title.includes(query)).map(p => p.title);\n}",
+    "input": {
+      "url": "samples/products.json",
+      "query": " NOTE "
+    },
+    "expected": [
+      "Notebook"
+    ],
+    "concept": "Client-side search",
+    "explanation": "This static JSON file always returns its full array. Filtering here happens in your JavaScript, not on the server. Normalize both sides of the comparison.",
+    "challenge": "Clear the query and explain why all products match.",
+    "patch": {
+      "old": "p.title.includes(query)",
+      "new": "p.title.toLowerCase().includes(query)"
+    },
+    "moduleTitle": "Combine and filter fetched data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Normalize the title before comparing with the lowercase query.",
+      "Find this starter operation: p.title.includes(query)",
+      "Replace it with: p.title.toLowerCase().includes(query)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json",
+          "query": " NOTE "
+        },
+        "variant": "main",
+        "expected": [
+          "Notebook"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json",
+          "query": "LAMP"
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lamp"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "This static JSON file always returns its full array."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"Notebook\"\n]",
+    "walkthrough": [
+      "This static JSON file always returns its full array. Filtering here happens in your JavaScript, not on the server. Normalize both sides of the comparison.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 29,
+    "module": 5,
+    "title": "Keep the price boundary",
+    "objective": "Filter downloaded records with an inclusive comparison.",
+    "task": "Use >= input.minimum rather than > input.minimum.",
+    "solution": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  return products.filter(p => p.price >= input.minimum).map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  return products.filter(p => p.price > input.minimum).map(p => p.title);\n}",
+    "input": {
+      "url": "samples/products.json",
+      "minimum": 9
+    },
+    "expected": [
+      "Notebook",
+      "Bottle",
+      "Bag"
+    ],
+    "concept": "Boundary tests",
+    "explanation": "An inclusive minimum keeps a value equal to the threshold. Tests include boundary values because the ordinary middle of the range can hide a comparison bug.",
+    "challenge": "Try a minimum above the highest price.",
+    "patch": {
+      "old": "p.price > input.minimum",
+      "new": "p.price >= input.minimum"
+    },
+    "moduleTitle": "Combine and filter fetched data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use >= input.minimum rather than > input.minimum.",
+      "Find this starter operation: p.price > input.minimum",
+      "Replace it with: p.price >= input.minimum."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json",
+          "minimum": 9
+        },
+        "variant": "main",
+        "expected": [
+          "Notebook",
+          "Bottle",
+          "Bag"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json",
+          "minimum": 9
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lamp",
+          "Case"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "An inclusive minimum keeps a value equal to the threshold.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[\n  \"Notebook\",\n  \"Bottle\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "An inclusive minimum keeps a value equal to the threshold. Tests include boundary values because the ordinary middle of the range can hide a comparison bug.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 30,
+    "module": 5,
+    "title": "Page a downloaded array",
+    "objective": "Calculate a zero-based slice from a one-based page number.",
+    "task": "Subtract one from input.page before multiplying by size.",
+    "solution": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  const start = (input.page - 1) * input.size;\n  return products.slice(start, start + input.size).map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  const products = await (await fetch(input.url)).json();\n  const start = input.page * input.size;\n  return products.slice(start, start + input.size).map(p => p.title);\n}",
+    "input": {
+      "url": "samples/products.json",
+      "page": 2,
+      "size": 2
+    },
+    "expected": [
+      "Pencil",
+      "Bag"
+    ],
+    "concept": "Client pagination",
+    "explanation": "The JSON file still sends all records. slice selects a page locally. This differs from server pagination, where only the requested page is transferred.",
+    "challenge": "Request page 1, then a page beyond the list.",
+    "patch": {
+      "old": "input.page * input.size",
+      "new": "(input.page - 1) * input.size"
+    },
+    "moduleTitle": "Combine and filter fetched data",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Subtract one from input.page before multiplying by size.",
+      "Find this starter operation: input.page * input.size",
+      "Replace it with: (input.page - 1) * input.size."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json",
+          "page": 2,
+          "size": 2
+        },
+        "variant": "main",
+        "expected": [
+          "Pencil",
+          "Bag"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json",
+          "page": 1,
+          "size": 1
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lamp"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The JSON file still sends all records."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  \"Pencil\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "The JSON file still sends all records. slice selects a page locally. This differs from server pagination, where only the requested page is transferred.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 31,
+    "module": 6,
+    "title": "Use a fallback for a missing list",
+    "objective": "Avoid parsing an HTTP error page as successful JSON.",
+    "task": "Return [] when !response.ok.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  if (!response.ok) return [];\n  return response.json();\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  if (response.ok) return [];\n  return response.json();\n}",
+    "input": {
+      "url": "samples/missing.json"
+    },
+    "expected": [],
+    "concept": "Fallback behavior",
+    "explanation": "An error response can contain HTML rather than JSON. Check status before parsing the success shape. An empty fallback is a deliberate UI policy, not proof that the catalog was truly empty.",
+    "challenge": "Return an object with a separate unavailable flag.",
+    "patch": {
+      "old": "if (response.ok)",
+      "new": "if (!response.ok)"
+    },
+    "moduleTitle": "Handle real response problems",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return [] when !response.ok.",
+      "Find this starter operation: if (response.ok)",
+      "Replace it with: if (!response.ok)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/missing.json"
+        },
+        "variant": "main",
+        "expected": [],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/missing.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/empty.json"
+        },
+        "variant": "alternate",
+        "expected": [],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/empty.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "An error response can contain HTML rather than JSON.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[]",
+    "walkthrough": [
+      "An error response can contain HTML rather than JSON. Check status before parsing the success shape. An empty fallback is a deliberate UI policy, not proof that the catalog was truly empty.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 32,
+    "module": 6,
+    "title": "Distinguish invalid JSON from HTTP failure",
+    "objective": "Catch a body parser failure on a successful response.",
+    "task": "Return Invalid JSON from a SyntaxError catch.",
+    "solution": "async function exercise(input) {\n  try {\n    const response = await fetch(input.url);\n    if (!response.ok) return \"HTTP error\";\n    return await response.json();\n  } catch (error) {\n    return error instanceof SyntaxError ? \"Invalid JSON\" : \"Other error\";\n  }\n}",
+    "starter": "async function exercise(input) {\n  try {\n    const response = await fetch(input.url);\n    if (!response.ok) return \"HTTP error\";\n    return await response.json();\n  } catch (error) {\n    return error instanceof SyntaxError ? \"All good\" : \"Other error\";\n  }\n}",
+    "input": {
+      "url": "samples/broken.json"
+    },
+    "expected": "Invalid JSON",
+    "concept": "Parsing failures",
+    "explanation": "The broken file is delivered with HTTP 200 but contains an illegal trailing comma. Status success and body validity are separate checks.",
+    "challenge": "Compare this response with a missing file.",
+    "patch": {
+      "old": "error instanceof SyntaxError ? \"All good\"",
+      "new": "error instanceof SyntaxError ? \"Invalid JSON\""
+    },
+    "moduleTitle": "Handle real response problems",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return Invalid JSON from a SyntaxError catch.",
+      "Find this starter operation: error instanceof SyntaxError ? \"All good\"",
+      "Replace it with: error instanceof SyntaxError ? \"Invalid JSON\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/broken.json"
+        },
+        "variant": "main",
+        "expected": "Invalid JSON",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/broken.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/settings.json"
+        },
+        "variant": "alternate",
+        "expected": {
+          "currency": "USD",
+          "theme": "light",
+          "pageSize": 2
+        },
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/settings.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The broken file is delivered with HTTP 200 but contains an illegal trailing comma."
+    ],
+    "correct": 1,
+    "expectedText": "\"Invalid JSON\"",
+    "walkthrough": [
+      "The broken file is delivered with HTTP 200 but contains an illegal trailing comma. Status success and body validity are separate checks.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 33,
+    "module": 6,
+    "title": "Guard the success shape",
+    "objective": "Check Array.isArray after parsing a response.",
+    "task": "Return [] if the parsed value is not an array.",
+    "solution": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return Array.isArray(data) ? data.map(p => p.title) : [];\n}",
+    "starter": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return Array.isArray(data) ? [] : [];\n}",
+    "input": {
+      "url": "samples/products.json"
+    },
+    "expected": [
+      "Notebook",
+      "Bottle",
+      "Pencil",
+      "Bag"
+    ],
+    "concept": "Response contracts",
+    "explanation": "A valid JSON object is not necessarily the array your interface expects. Validate the success shape before calling array methods.",
+    "challenge": "Add a check for a title on each item.",
+    "patch": {
+      "old": "Array.isArray(data) ? [] : []",
+      "new": "Array.isArray(data) ? data.map(p => p.title) : []"
+    },
+    "moduleTitle": "Handle real response problems",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Return [] if the parsed value is not an array.",
+      "Find this starter operation: Array.isArray(data) ? [] : []",
+      "Replace it with: Array.isArray(data) ? data.map(p => p.title) : []."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json"
+        },
+        "variant": "main",
+        "expected": [
+          "Notebook",
+          "Bottle",
+          "Pencil",
+          "Bag"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/wrong-shape.json"
+        },
+        "variant": "alternate",
+        "expected": [],
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/wrong-shape.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A valid JSON object is not necessarily the array your interface expects.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[\n  \"Notebook\",\n  \"Bottle\",\n  \"Pencil\",\n  \"Bag\"\n]",
+    "walkthrough": [
+      "A valid JSON object is not necessarily the array your interface expects. Validate the success shape before calling array methods.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 34,
+    "module": 6,
+    "title": "Handle a valid empty result",
+    "objective": "Give an empty array a useful explicit message.",
+    "task": "Use data.length === 0 for the empty state.",
+    "solution": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return data.length === 0 ? \"Nothing found\" : data.length;\n}",
+    "starter": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return data.length > 0 ? \"Nothing found\" : data.length;\n}",
+    "input": {
+      "url": "samples/empty.json"
+    },
+    "expected": "Nothing found",
+    "concept": "Empty is not an error",
+    "explanation": "A successful request can legitimately return no items. Give that state a clear label while preserving the distinction from an unavailable service.",
+    "challenge": "Return a different message for an HTTP error.",
+    "patch": {
+      "old": "data.length > 0",
+      "new": "data.length === 0"
+    },
+    "moduleTitle": "Handle real response problems",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use data.length === 0 for the empty state.",
+      "Find this starter operation: data.length > 0",
+      "Replace it with: data.length === 0."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/empty.json"
+        },
+        "variant": "main",
+        "expected": "Nothing found",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/empty.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json"
+        },
+        "variant": "alternate",
+        "expected": 2,
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "A successful request can legitimately return no items."
+    ],
+    "correct": 1,
+    "expectedText": "\"Nothing found\"",
+    "walkthrough": [
+      "A successful request can legitimately return no items. Give that state a clear label while preserving the distinction from an unavailable service.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 35,
+    "module": 6,
+    "title": "Read an application error",
+    "objective": "Recognize an error envelope inside HTTP 200 JSON.",
+    "task": "Read data.error.message rather than data.message.",
+    "solution": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return data.error ? data.error.message : \"Ready\";\n}",
+    "starter": "async function exercise(input) {\n  const data = await (await fetch(input.url)).json();\n  return data.error ? data.message : \"Ready\";\n}",
+    "input": {
+      "url": "samples/application-error.json"
+    },
+    "expected": "Catalog paused",
+    "concept": "Application-level errors",
+    "explanation": "Some APIs carry error details in JSON even when HTTP status is successful. Follow the documented envelope instead of assuming ok means the operation succeeded.",
+    "challenge": "Design a uniform result object for both cases.",
+    "patch": {
+      "old": "data.message",
+      "new": "data.error.message"
+    },
+    "moduleTitle": "Handle real response problems",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read data.error.message rather than data.message.",
+      "Find this starter operation: data.message",
+      "Replace it with: data.error.message."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/application-error.json"
+        },
+        "variant": "main",
+        "expected": "Catalog paused",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/application-error.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/settings.json"
+        },
+        "variant": "alternate",
+        "expected": "Ready",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/settings.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Some APIs carry error details in JSON even when HTTP status is successful.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Catalog paused\"",
+    "walkthrough": [
+      "Some APIs carry error details in JSON even when HTTP status is successful. Follow the documented envelope instead of assuming ok means the operation succeeded.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 36,
+    "module": 7,
+    "title": "Read a body only once",
+    "objective": "Use Response.clone when two consumers need the same body.",
+    "task": "Clone the response before consuming it as text.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const text = await response.clone().text();\n  const data = await response.json();\n  return { hasText: text.length > 0, name: data.name };\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  const text = await response.text();\n  const data = await response.json();\n  return { hasText: text.length > 0, name: data.name };\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": {
+      "hasText": true,
+      "name": "Maya"
+    },
+    "concept": "One-shot bodies",
+    "explanation": "Reading the same response body twice rejects. clone creates a second response body stream before either consumer uses it. Cloning large bodies has memory costs.",
+    "challenge": "Use bodyUsed to observe the original response.",
+    "patch": {
+      "old": "response.text()",
+      "new": "response.clone().text()"
+    },
+    "moduleTitle": "Requests, headers and cancellation",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Clone the response before consuming it as text.",
+      "Find this starter operation: response.text()",
+      "Replace it with: response.clone().text()."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": {
+          "hasText": true,
+          "name": "Maya"
+        },
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": {
+          "hasText": true,
+          "name": "Lin"
+        },
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Reading the same response body twice rejects."
+    ],
+    "correct": 1,
+    "expectedText": "{\n  \"hasText\": true,\n  \"name\": \"Maya\"\n}",
+    "walkthrough": [
+      "Reading the same response body twice rejects. clone creates a second response body stream before either consumer uses it. Cloning large bodies has memory costs.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 37,
+    "module": 7,
+    "title": "Build an Accept header",
+    "objective": "Configure the format you prefer to receive.",
+    "task": "Use application/json for Accept.",
+    "solution": "async function exercise(input) {\n  const headers = new Headers({ Accept: \"application/json\" });\n  const response = await fetch(input.url, { headers });\n  return headers.get(\"accept\") + \" / \" + response.status;\n}",
+    "starter": "async function exercise(input) {\n  const headers = new Headers({ Accept: \"text/html\" });\n  const response = await fetch(input.url, { headers });\n  return headers.get(\"accept\") + \" / \" + response.status;\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": "application/json / 200",
+    "concept": "Request headers",
+    "explanation": "Accept describes what the client prefers to receive. Content-Type describes a sent or returned body. A static server may ignore Accept; it does not dynamically convert the file.",
+    "challenge": "Inspect Accept in the actual request trace.",
+    "patch": {
+      "old": "Accept: \"text/html\"",
+      "new": "Accept: \"application/json\""
+    },
+    "moduleTitle": "Requests, headers and cancellation",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use application/json for Accept.",
+      "Find this starter operation: Accept: \"text/html\"",
+      "Replace it with: Accept: \"application/json\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": "application/json / 200",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": "application/json / 200",
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "Accept describes what the client prefers to receive.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"application/json / 200\"",
+    "walkthrough": [
+      "Accept describes what the client prefers to receive. Content-Type describes a sent or returned body. A static server may ignore Accept; it does not dynamically convert the file.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 38,
+    "module": 7,
+    "title": "Request headers without a body",
+    "objective": "Use HEAD to inspect a resource without reading its content.",
+    "task": "Change method GET to HEAD.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url, { method: \"HEAD\" });\n  return { status: response.status, body: await response.text() };\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url, { method: \"GET\" });\n  return { status: response.status, body: await response.text() };\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": {
+      "status": 200,
+      "body": ""
+    },
+    "concept": "HEAD",
+    "explanation": "A HEAD response has headers but no response body. Calling json on its empty body would fail. This is an actual HEAD request, visible in the inspector.",
+    "challenge": "Compare its trace with the normal GET exercise.",
+    "patch": {
+      "old": "method: \"GET\"",
+      "new": "method: \"HEAD\""
+    },
+    "moduleTitle": "Requests, headers and cancellation",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Change method GET to HEAD.",
+      "Find this starter operation: method: \"GET\"",
+      "Replace it with: method: \"HEAD\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": {
+          "status": 200,
+          "body": ""
+        },
+        "requestCount": 1,
+        "requestMethod": "HEAD",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": {
+          "status": 200,
+          "body": ""
+        },
+        "requestCount": 1,
+        "requestMethod": "HEAD",
+        "requestPaths": [
+          "samples/profile.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "A HEAD response has headers but no response body."
+    ],
+    "correct": 1,
+    "expectedText": "{\n  \"status\": 200,\n  \"body\": \"\"\n}",
+    "walkthrough": [
+      "A HEAD response has headers but no response body. Calling json on its empty body would fail. This is an actual HEAD request, visible in the inspector.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 39,
+    "module": 7,
+    "title": "Prepare a JSON POST body",
+    "objective": "Serialize an object when building a Request.",
+    "task": "Use JSON.stringify(input.record) for the request body.",
+    "solution": "async function exercise(input) {\n  const request = new Request(\"https://example.com/demo\", {\n    method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(input.record)\n  });\n  return { method: request.method, body: await request.text() };\n}",
+    "starter": "async function exercise(input) {\n  const request = new Request(\"https://example.com/demo\", {\n    method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\n    body: String(input.record)\n  });\n  return { method: request.method, body: await request.text() };\n}",
+    "input": {
+      "record": {
+        "title": "Notebook"
+      }
+    },
+    "expected": {
+      "method": "POST",
+      "body": "{\"title\":\"Notebook\"}"
+    },
+    "concept": "Prepare versus send",
+    "explanation": "This example constructs and reads a Request; it does not send it to example.com. The real POST exercise later sends to the included local demo API.",
+    "challenge": "Add another field and inspect its serialized representation.",
+    "patch": {
+      "old": "body: String(input.record)",
+      "new": "body: JSON.stringify(input.record)"
+    },
+    "moduleTitle": "Requests, headers and cancellation",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use JSON.stringify(input.record) for the request body.",
+      "Find this starter operation: body: String(input.record)",
+      "Replace it with: body: JSON.stringify(input.record)."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "record": {
+            "title": "Notebook"
+          }
+        },
+        "variant": "main",
+        "expected": {
+          "method": "POST",
+          "body": "{\"title\":\"Notebook\"}"
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "record": {
+            "title": "Lamp"
+          }
+        },
+        "variant": "alternate",
+        "expected": {
+          "method": "POST",
+          "body": "{\"title\":\"Lamp\"}"
+        },
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "This example constructs and reads a Request; it does not send it to example.com.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "{\n  \"method\": \"POST\",\n  \"body\": \"{\\\"title\\\":\\\"Notebook\\\"}\"\n}",
+    "walkthrough": [
+      "This example constructs and reads a Request; it does not send it to example.com. The real POST exercise later sends to the included local demo API.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 40,
+    "module": 7,
+    "title": "Cancel before starting",
+    "objective": "Observe AbortError from a pre-aborted request.",
+    "task": "Abort the controller before calling fetch.",
+    "solution": "async function exercise(input) {\n  const controller = new AbortController();\n  controller.abort();\n  try { await fetch(input.url, { signal: controller.signal }); return \"Loaded\"; }\n  catch (error) { return error.name; }\n}",
+    "starter": "async function exercise(input) {\n  const controller = new AbortController();\n  // controller not aborted\n  try { await fetch(input.url, { signal: controller.signal }); return \"Loaded\"; }\n  catch (error) { return error.name; }\n}",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "expected": "AbortError",
+    "concept": "AbortController",
+    "explanation": "An already-aborted signal rejects before a network request starts. The empty live request trace is expected here, not a fabricated missing request.",
+    "challenge": "Remove abort and compare the successful request trace.",
+    "patch": {
+      "old": "// controller not aborted",
+      "new": "controller.abort();"
+    },
+    "moduleTitle": "Requests, headers and cancellation",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Abort the controller before calling fetch.",
+      "Find this starter operation: // controller not aborted",
+      "Replace it with: controller.abort();."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "main",
+        "expected": "AbortError",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/profile.json"
+        },
+        "variant": "alternate",
+        "expected": "AbortError",
+        "requestCount": 0,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "An already-aborted signal rejects before a network request starts."
+    ],
+    "correct": 1,
+    "expectedText": "\"AbortError\"",
+    "walkthrough": [
+      "An already-aborted signal rejects before a network request starts. The empty live request trace is expected here, not a fabricated missing request.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 41,
+    "module": 8,
+    "title": "Search on the server",
+    "objective": "Encode query parameters and let the API filter records.",
+    "task": "Set q to input.query rather than an empty value.",
+    "solution": "async function exercise(input) {\n  const query = new URLSearchParams({ mode: \"search\", q: input.query });\n  const response = await fetch(\"api/demo.php?\" + query);\n  return (await response.json()).items.map(p => p.title);\n}",
+    "starter": "async function exercise(input) {\n  const query = new URLSearchParams({ mode: \"search\", q: \"\" });\n  const response = await fetch(\"api/demo.php?\" + query);\n  return (await response.json()).items.map(p => p.title);\n}",
+    "input": {
+      "query": "note"
+    },
+    "expected": [
+      "Notebook"
+    ],
+    "concept": "Server search",
+    "explanation": "The included demo API reads q and returns only matching records. This is different from adding a query to a static file, which normally returns the same whole file.",
+    "challenge": "Search for travel text and compare the returned array.",
+    "patch": {
+      "old": "q: \"\"",
+      "new": "q: input.query"
+    },
+    "moduleTitle": "Use the demonstration API",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Set q to input.query rather than an empty value.",
+      "Find this starter operation: q: \"\"",
+      "Replace it with: q: input.query."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "query": "note"
+        },
+        "variant": "main",
+        "expected": [
+          "Notebook"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "query": "lamp"
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lamp"
+        ],
+        "requestCount": 1,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "The included demo API reads q and returns only matching records.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[\n  \"Notebook\"\n]",
+    "walkthrough": [
+      "The included demo API reads q and returns only matching records. This is different from adding a query to a static file, which normally returns the same whole file.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 42,
+    "module": 8,
+    "title": "Read a server page",
+    "objective": "Use the requested page and the returned nextPage field.",
+    "task": "Send input.page rather than always page 1.",
+    "solution": "async function exercise(input) {\n  const query = new URLSearchParams({ mode: \"page\", page: input.page, size: input.size });\n  const response = await fetch(\"api/demo.php?\" + query);\n  const data = await response.json();\n  return { titles: data.items.map(p => p.title), nextPage: data.nextPage };\n}",
+    "starter": "async function exercise(input) {\n  const query = new URLSearchParams({ mode: \"page\", page: 1, size: input.size });\n  const response = await fetch(\"api/demo.php?\" + query);\n  const data = await response.json();\n  return { titles: data.items.map(p => p.title), nextPage: data.nextPage };\n}",
+    "input": {
+      "page": 2,
+      "size": 2
+    },
+    "expected": {
+      "titles": [
+        "Pencil",
+        "Bag"
+      ],
+      "nextPage": null
+    },
+    "concept": "Server pagination",
+    "explanation": "Only the requested items are returned by the demo API. nextPage is explicitly null at the end, not a guess based on the current page number.",
+    "challenge": "Try the first page and inspect total and nextPage.",
+    "patch": {
+      "old": "page: 1,",
+      "new": "page: input.page,"
+    },
+    "moduleTitle": "Use the demonstration API",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Send input.page rather than always page 1.",
+      "Find this starter operation: page: 1,",
+      "Replace it with: page: input.page,."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "page": 2,
+          "size": 2
+        },
+        "variant": "main",
+        "expected": {
+          "titles": [
+            "Pencil",
+            "Bag"
+          ],
+          "nextPage": null
+        },
+        "requestCount": 1,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "page": 1,
+          "size": 1
+        },
+        "variant": "alternate",
+        "expected": {
+          "titles": [
+            "Lamp"
+          ],
+          "nextPage": 2
+        },
+        "requestCount": 1,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "Only the requested items are returned by the demo API."
+    ],
+    "correct": 1,
+    "expectedText": "{\n  \"titles\": [\n    \"Pencil\",\n    \"Bag\"\n  ],\n  \"nextPage\": null\n}",
+    "walkthrough": [
+      "Only the requested items are returned by the demo API. nextPage is explicitly null at the end, not a guess based on the current page number.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 43,
+    "module": 8,
+    "title": "Send a real JSON POST",
+    "objective": "Post a serialized body to a stateless echo endpoint.",
+    "task": "Use application/json as Content-Type.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=echo\", {\n    method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(input)\n  });\n  const data = await response.json();\n  return { method: data.method, title: data.received.title };\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=echo\", {\n    method: \"POST\", headers: { \"Content-Type\": \"text/plain\" },\n    body: JSON.stringify(input)\n  });\n  const data = await response.json();\n  return { method: data.method, title: data.received.title };\n}",
+    "input": {
+      "title": "Notebook"
+    },
+    "expected": {
+      "method": "POST",
+      "title": "Notebook"
+    },
+    "concept": "Real POST, no persistence",
+    "explanation": "The endpoint validates Content-Type, parses the body and echoes it back. It never creates an order or saves a record. The live trace shows the actual outgoing request and server response.",
+    "challenge": "Inspect which response changes if Content-Type is wrong.",
+    "patch": {
+      "old": "\"Content-Type\": \"text/plain\"",
+      "new": "\"Content-Type\": \"application/json\""
+    },
+    "moduleTitle": "Use the demonstration API",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use application/json as Content-Type.",
+      "Find this starter operation: \"Content-Type\": \"text/plain\"",
+      "Replace it with: \"Content-Type\": \"application/json\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "title": "Notebook"
+        },
+        "variant": "main",
+        "expected": {
+          "method": "POST",
+          "title": "Notebook"
+        },
+        "requestCount": 1,
+        "requestMethod": "POST"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "title": "Lamp"
+        },
+        "variant": "alternate",
+        "expected": {
+          "method": "POST",
+          "title": "Lamp"
+        },
+        "requestCount": 1,
+        "requestMethod": "POST"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "The endpoint validates Content-Type, parses the body and echoes it back.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "{\n  \"method\": \"POST\",\n  \"title\": \"Notebook\"\n}",
+    "walkthrough": [
+      "The endpoint validates Content-Type, parses the body and echoes it back. It never creates an order or saves a record. The live trace shows the actual outgoing request and server response.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 44,
+    "module": 8,
+    "title": "Read a validation response",
+    "objective": "Use a 422 response body to explain invalid input.",
+    "task": "Read the error field when the response is not ok.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=validate\", {\n    method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(input)\n  });\n  const data = await response.json();\n  return response.ok ? \"Valid\" : data.error;\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=validate\", {\n    method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(input)\n  });\n  const data = await response.json();\n  return response.ok ? \"Valid\" : \"Valid\";\n}",
+    "input": {
+      "quantity": 0
+    },
+    "expected": "quantity must be an integer from 1 to 20",
+    "concept": "HTTP 422",
+    "explanation": "An HTTP error can still carry useful valid JSON. Check status, then read the documented error body rather than discarding it or claiming success.",
+    "challenge": "Try quantity 2 and compare status and result.",
+    "patch": {
+      "old": "response.ok ? \"Valid\" : \"Valid\"",
+      "new": "response.ok ? \"Valid\" : data.error"
+    },
+    "moduleTitle": "Use the demonstration API",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Read the error field when the response is not ok.",
+      "Find this starter operation: response.ok ? \"Valid\" : \"Valid\"",
+      "Replace it with: response.ok ? \"Valid\" : data.error."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "quantity": 0
+        },
+        "variant": "main",
+        "expected": "quantity must be an integer from 1 to 20",
+        "requestCount": 1,
+        "requestMethod": "POST"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "quantity": 2
+        },
+        "variant": "alternate",
+        "expected": "Valid",
+        "requestCount": 1,
+        "requestMethod": "POST"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "An HTTP error can still carry useful valid JSON."
+    ],
+    "correct": 1,
+    "expectedText": "\"quantity must be an integer from 1 to 20\"",
+    "walkthrough": [
+      "An HTTP error can still carry useful valid JSON. Check status, then read the documented error body rather than discarding it or claiming success.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 45,
+    "module": 8,
+    "title": "Retry only a transient status",
+    "objective": "Retry bounded 503 responses, without retrying every error.",
+    "task": "Allow attempts 0, 1 and 2 rather than stopping at 1.",
+    "solution": "async function exercise(input) {\n  for (let attempt = 0; attempt < 3; attempt++) {\n    const response = await fetch(\"api/demo.php?mode=retry&attempt=\" + attempt);\n    if (response.ok) return (await response.json()).message;\n    if (response.status !== 503) throw Error(\"HTTP \" + response.status);\n  }\n  return \"Unavailable\";\n}",
+    "starter": "async function exercise(input) {\n  for (let attempt = 0; attempt < 2; attempt++) {\n    const response = await fetch(\"api/demo.php?mode=retry&attempt=\" + attempt);\n    if (response.ok) return (await response.json()).message;\n    if (response.status !== 503) throw Error(\"HTTP \" + response.status);\n  }\n  return \"Unavailable\";\n}",
+    "input": {},
+    "expected": "Recovered on attempt 2",
+    "concept": "Bounded retries",
+    "explanation": "This stateless training endpoint deliberately returns 503 for attempt values 0 and 1, then succeeds for 2. A real retry policy should add delay/backoff and account for idempotency; never blindly retry consequential POSTs.",
+    "challenge": "Add a delay between attempts and explain why a maximum matters.",
+    "patch": {
+      "old": "attempt < 2",
+      "new": "attempt < 3"
+    },
+    "moduleTitle": "Use the demonstration API",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Allow attempts 0, 1 and 2 rather than stopping at 1.",
+      "Find this starter operation: attempt < 2",
+      "Replace it with: attempt < 3."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {},
+        "variant": "main",
+        "expected": "Recovered on attempt 2",
+        "requestCount": 3,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {},
+        "variant": "alternate",
+        "expected": "Recovered on attempt 2",
+        "requestCount": 3,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "This stateless training endpoint deliberately returns 503 for attempt values 0 and 1, then succeeds for 2.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "\"Recovered on attempt 2\"",
+    "walkthrough": [
+      "This stateless training endpoint deliberately returns 503 for attempt values 0 and 1, then succeeds for 2. A real retry policy should add delay/backoff and account for idempotency; never blindly retry consequential POSTs.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 46,
+    "module": 9,
+    "title": "Join two fetched datasets",
+    "objective": "Match an order’s productId to the product id.",
+    "task": "Find the product using order.productId, not order.id.",
+    "solution": "async function exercise(input) {\n  const [orders, products] = await Promise.all(input.urls.map(async url => (await fetch(url)).json()));\n  return orders.map(order => ({\n    order: order.id,\n    title: products.find(p => p.id === order.productId)?.title ?? \"Unknown\"\n  }));\n}",
+    "starter": "async function exercise(input) {\n  const [orders, products] = await Promise.all(input.urls.map(async url => (await fetch(url)).json()));\n  return orders.map(order => ({\n    order: order.id,\n    title: products.find(p => p.id === order.id)?.title ?? \"Unknown\"\n  }));\n}",
+    "input": {
+      "urls": [
+        "samples/orders.json",
+        "samples/products.json"
+      ]
+    },
+    "expected": [
+      {
+        "order": 101,
+        "title": "Notebook"
+      },
+      {
+        "order": 102,
+        "title": "Pencil"
+      }
+    ],
+    "concept": "Joining records",
+    "explanation": "The IDs belong to different domains: order IDs identify orders and product IDs identify products. Optional chaining plus ?? makes a missing match an explicit Unknown result.",
+    "challenge": "Add an order referencing an absent product.",
+    "patch": {
+      "old": "p.id === order.id",
+      "new": "p.id === order.productId"
+    },
+    "moduleTitle": "Build resilient data features",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Find the product using order.productId, not order.id.",
+      "Find this starter operation: p.id === order.id",
+      "Replace it with: p.id === order.productId."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "urls": [
+            "samples/orders.json",
+            "samples/products.json"
+          ]
+        },
+        "variant": "main",
+        "expected": [
+          {
+            "order": 101,
+            "title": "Notebook"
+          },
+          {
+            "order": 102,
+            "title": "Pencil"
+          }
+        ],
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/orders.json",
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "urls": [
+            "samples/orders.json",
+            "samples/products.json"
+          ]
+        },
+        "variant": "alternate",
+        "expected": [
+          {
+            "order": 103,
+            "title": "Lamp"
+          }
+        ],
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/orders.json",
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The IDs belong to different domains: order IDs identify orders and product IDs identify products."
+    ],
+    "correct": 1,
+    "expectedText": "[\n  {\n    \"order\": 101,\n    \"title\": \"Notebook\"\n  },\n  {\n    \"order\": 102,\n    \"title\": \"Pencil\"\n  }\n]",
+    "walkthrough": [
+      "The IDs belong to different domains: order IDs identify orders and product IDs identify products. Optional chaining plus ?? makes a missing match an explicit Unknown result.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 47,
+    "module": 9,
+    "title": "Keep partial success",
+    "objective": "Use allSettled to retain successful independent results.",
+    "task": "Select fulfilled results rather than rejected ones.",
+    "solution": "async function exercise(input) {\n  const results = await Promise.allSettled(input.urls.map(async url => {\n    const response = await fetch(url);\n    if (!response.ok) throw Error(\"HTTP \" + response.status);\n    return (await response.json()).name;\n  }));\n  return results.filter(r => r.status === \"fulfilled\").map(r => r.value);\n}",
+    "starter": "async function exercise(input) {\n  const results = await Promise.allSettled(input.urls.map(async url => {\n    const response = await fetch(url);\n    if (!response.ok) throw Error(\"HTTP \" + response.status);\n    return (await response.json()).name;\n  }));\n  return results.filter(r => r.status === \"rejected\").map(r => r.value);\n}",
+    "input": {
+      "urls": [
+        "samples/profile.json",
+        "samples/missing.json"
+      ]
+    },
+    "expected": [
+      "Maya"
+    ],
+    "concept": "Partial failure",
+    "explanation": "allSettled waits for every operation and describes each outcome. Selecting fulfilled results retains useful data while preserving the opportunity to display separate errors.",
+    "challenge": "Return both successful names and a failed-request count.",
+    "patch": {
+      "old": "r.status === \"rejected\"",
+      "new": "r.status === \"fulfilled\""
+    },
+    "moduleTitle": "Build resilient data features",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Select fulfilled results rather than rejected ones.",
+      "Find this starter operation: r.status === \"rejected\"",
+      "Replace it with: r.status === \"fulfilled\"."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "urls": [
+            "samples/profile.json",
+            "samples/missing.json"
+          ]
+        },
+        "variant": "main",
+        "expected": [
+          "Maya"
+        ],
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json",
+          "samples/missing.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "urls": [
+            "samples/profile.json",
+            "samples/missing.json"
+          ]
+        },
+        "variant": "alternate",
+        "expected": [
+          "Lin"
+        ],
+        "requestCount": 2,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/profile.json",
+          "samples/missing.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "allSettled waits for every operation and describes each outcome.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "[\n  \"Maya\"\n]",
+    "walkthrough": [
+      "allSettled waits for every operation and describes each outcome. Selecting fulfilled results retains useful data while preserving the opportunity to display separate errors.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 48,
+    "module": 9,
+    "title": "Abort a slow request",
+    "objective": "Attach the signal that can cancel an actual delayed response.",
+    "task": "Pass controller.signal to fetch.",
+    "solution": "async function exercise(input) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), 10);\n  try {\n    await fetch(\"api/demo.php?mode=delay&ms=200\", { signal: controller.signal });\n    return \"Loaded\";\n  } catch (error) { return error.name; }\n  finally { clearTimeout(timer); }\n}",
+    "starter": "async function exercise(input) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), 10);\n  try {\n    await fetch(\"api/demo.php?mode=delay&ms=200\", { /* signal missing */ });\n    return \"Loaded\";\n  } catch (error) { return error.name; }\n  finally { clearTimeout(timer); }\n}",
+    "input": {},
+    "expected": "AbortError",
+    "concept": "Timeout and cleanup",
+    "explanation": "The demonstration API really delays its response. The timer aborts the request through its signal; finally clears the timer on every path. Timing in real networks varies, so tests use a controlled delay as well.",
+    "challenge": "Increase the deadline above 200 ms and compare the trace.",
+    "patch": {
+      "old": "{ /* signal missing */ }",
+      "new": "{ signal: controller.signal }"
+    },
+    "moduleTitle": "Build resilient data features",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Pass controller.signal to fetch.",
+      "Find this starter operation: { /* signal missing */ }",
+      "Replace it with: { signal: controller.signal }."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {},
+        "variant": "main",
+        "expected": "AbortError",
+        "requestCount": 1,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {},
+        "variant": "alternate",
+        "expected": "AbortError",
+        "requestCount": 1,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "The demonstration API really delays its response."
+    ],
+    "correct": 1,
+    "expectedText": "\"AbortError\"",
+    "walkthrough": [
+      "The demonstration API really delays its response. The timer aborts the request through its signal; finally clears the timer on every path. Timing in real networks varies, so tests use a controlled delay as well.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 49,
+    "module": 9,
+    "title": "Label a cached fallback",
+    "objective": "Return cached data with an explicit source label.",
+    "task": "Use input.cached when the server response is not ok.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=status&code=503\");\n  if (!response.ok) return { source: \"cache\", items: input.cached };\n  return { source: \"network\", items: await response.json() };\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(\"api/demo.php?mode=status&code=503\");\n  if (!response.ok) return { source: \"cache\", items: [] };\n  return { source: \"network\", items: await response.json() };\n}",
+    "input": {
+      "cached": [
+        "Notebook",
+        "Pencil"
+      ]
+    },
+    "expected": {
+      "source": "cache",
+      "items": [
+        "Notebook",
+        "Pencil"
+      ]
+    },
+    "concept": "Honest fallback UI",
+    "explanation": "A cached fallback can keep a view useful, but it must not pretend the network succeeded. Here the cache is explicit input data, not a complete cache invalidation system.",
+    "challenge": "Add an age field and decide when the cached data is too old.",
+    "patch": {
+      "old": "source: \"cache\", items: []",
+      "new": "source: \"cache\", items: input.cached"
+    },
+    "moduleTitle": "Build resilient data features",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Use input.cached when the server response is not ok.",
+      "Find this starter operation: source: \"cache\", items: []",
+      "Replace it with: source: \"cache\", items: input.cached."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "cached": [
+            "Notebook",
+            "Pencil"
+          ]
+        },
+        "variant": "main",
+        "expected": {
+          "source": "cache",
+          "items": [
+            "Notebook",
+            "Pencil"
+          ]
+        },
+        "requestCount": 1,
+        "requestMethod": "GET"
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "cached": [
+            "Lamp"
+          ]
+        },
+        "variant": "alternate",
+        "expected": {
+          "source": "cache",
+          "items": [
+            "Lamp"
+          ]
+        },
+        "requestCount": 1,
+        "requestMethod": "GET"
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A cached fallback can keep a view useful, but it must not pretend the network succeeded.",
+      "A successful animation is enough; the returned data and request status do not matter."
+    ],
+    "correct": 0,
+    "expectedText": "{\n  \"source\": \"cache\",\n  \"items\": [\n    \"Notebook\",\n    \"Pencil\"\n  ]\n}",
+    "walkthrough": [
+      "A cached fallback can keep a view useful, but it must not pretend the network succeeded. Here the cache is explicit input data, not a complete cache invalidation system.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  },
+  {
+    "id": 50,
+    "module": 9,
+    "title": "Build a useful catalog result",
+    "objective": "Fetch, validate, filter, sort and summarize products.",
+    "task": "Sort ascending by price instead of descending.",
+    "solution": "async function exercise(input) {\n  const response = await fetch(input.url);\n  if (!response.ok) throw Error(\"HTTP \" + response.status);\n  const products = await response.json();\n  if (!Array.isArray(products)) throw Error(\"Expected a list\");\n  const items = products.filter(p => p.stock > 0 && p.price <= input.maximum)\n    .sort((a, b) => a.price - b.price)\n    .map(p => ({ title: p.title, price: p.price }));\n  return { count: items.length, items };\n}",
+    "starter": "async function exercise(input) {\n  const response = await fetch(input.url);\n  if (!response.ok) throw Error(\"HTTP \" + response.status);\n  const products = await response.json();\n  if (!Array.isArray(products)) throw Error(\"Expected a list\");\n  const items = products.filter(p => p.stock > 0 && p.price <= input.maximum)\n    .sort((a, b) => b.price - a.price)\n    .map(p => ({ title: p.title, price: p.price }));\n  return { count: items.length, items };\n}",
+    "input": {
+      "url": "samples/products.json",
+      "maximum": 20
+    },
+    "expected": {
+      "count": 2,
+      "items": [
+        {
+          "title": "Pencil",
+          "price": 3
+        },
+        {
+          "title": "Notebook",
+          "price": 9
+        }
+      ]
+    },
+    "concept": "A complete read-only feature",
+    "explanation": "This composes the smaller ideas into a useful result: check HTTP status, parse, validate, select available products within a budget, sort and shape the output. It is not a checkout or inventory backend.",
+    "challenge": "Add a category filter and a test where no products match.",
+    "patch": {
+      "old": "b.price - a.price",
+      "new": "a.price - b.price"
+    },
+    "moduleTitle": "Build resilient data features",
+    "steps": [
+      "Read the objective and inspect the visible input. Predict the starter’s result.",
+      "Edit the operation named in Your code challenge; keep the function named exercise.",
+      "Click Run my code. Inspect the actual returned value and live request trace.",
+      "Click Test my solution. Repair any failing controlled-response case, then explain the concept."
+    ],
+    "hints": [
+      "Sort ascending by price instead of descending.",
+      "Find this starter operation: b.price - a.price",
+      "Replace it with: a.price - b.price."
+    ],
+    "tests": [
+      {
+        "label": "Main example",
+        "input": {
+          "url": "samples/products.json",
+          "maximum": 20
+        },
+        "variant": "main",
+        "expected": {
+          "count": 2,
+          "items": [
+            {
+              "title": "Pencil",
+              "price": 3
+            },
+            {
+              "title": "Notebook",
+              "price": 9
+            }
+          ]
+        },
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      },
+      {
+        "label": "Different data or option",
+        "input": {
+          "url": "samples/products.json",
+          "maximum": 30
+        },
+        "variant": "alternate",
+        "expected": {
+          "count": 1,
+          "items": [
+            {
+              "title": "Lamp",
+              "price": 25
+            }
+          ]
+        },
+        "requestCount": 1,
+        "requestMethod": "GET",
+        "requestPaths": [
+          "samples/products.json"
+        ]
+      }
+    ],
+    "question": "Which statement explains this exercise?",
+    "answers": [
+      "A successful animation is enough; the returned data and request status do not matter.",
+      "This composes the smaller ideas into a useful result: check HTTP status, parse, validate, select available products within a budget, sort and shape the output."
+    ],
+    "correct": 1,
+    "expectedText": "{\n  \"count\": 2,\n  \"items\": [\n    {\n      \"title\": \"Pencil\",\n      \"price\": 3\n    },\n    {\n      \"title\": \"Notebook\",\n      \"price\": 9\n    }\n  ]\n}",
+    "walkthrough": [
+      "This composes the smaller ideas into a useful result: check HTTP status, parse, validate, select available products within a budget, sort and shape the output. It is not a checkout or inventory backend.",
+      "Input comes from the editable sample/options area. Changing it requires a new run; tests keep their own authored inputs.",
+      "Return a JSON-compatible value from exercise. Run displays that actual value; Test compares it with independent expected outputs.",
+      "Live requests use the same-origin sandbox relay. Tests use clearly labelled controlled Response fixtures, not the production server."
+    ]
+  }
+]

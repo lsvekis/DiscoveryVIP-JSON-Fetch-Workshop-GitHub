@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "theme": "light",
+      "size": 2
+    },
+    "variant": "main",
+    "expected": "{\n  \"theme\": \"light\",\n  \"size\": 2\n}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "theme": "dark",
+      "size": 1
+    },
+    "variant": "alternate",
+    "expected": "{\n  \"theme\": \"dark\",\n  \"size\": 1\n}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

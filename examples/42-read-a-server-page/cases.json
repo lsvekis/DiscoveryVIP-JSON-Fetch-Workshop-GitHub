@@ -1,0 +1,35 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "page": 2,
+      "size": 2
+    },
+    "variant": "main",
+    "expected": {
+      "titles": [
+        "Pencil",
+        "Bag"
+      ],
+      "nextPage": null
+    },
+    "requestCount": 1,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "page": 1,
+      "size": 1
+    },
+    "variant": "alternate",
+    "expected": {
+      "titles": [
+        "Lamp"
+      ],
+      "nextPage": 2
+    },
+    "requestCount": 1,
+    "requestMethod": "GET"
+  }
+]

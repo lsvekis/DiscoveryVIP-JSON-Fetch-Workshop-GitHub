@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "main",
+    "expected": "Maya",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/profile.json"
+    },
+    "variant": "alternate",
+    "expected": "Lin",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/profile.json"
+    ]
+  }
+]

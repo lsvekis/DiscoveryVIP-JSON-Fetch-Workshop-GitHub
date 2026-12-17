@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "id": 7,
+      "name": "Maya",
+      "token": "DEMO_ONLY"
+    },
+    "variant": "main",
+    "expected": {
+      "id": 7,
+      "name": "Maya"
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "id": 8,
+      "name": "Lin",
+      "token": "ALSO_DEMO"
+    },
+    "variant": "alternate",
+    "expected": {
+      "id": 8,
+      "name": "Lin"
+    },
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

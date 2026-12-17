@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/missing.json"
+    },
+    "variant": "main",
+    "expected": [],
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/missing.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/empty.json"
+    },
+    "variant": "alternate",
+    "expected": [],
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/empty.json"
+    ]
+  }
+]

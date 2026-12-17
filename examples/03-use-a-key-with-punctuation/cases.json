@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "id": 7,
+      "name": "Maya",
+      "address": {
+        "city": "Toronto"
+      },
+      "display-name": "Maya C",
+      "credits": 0,
+      "nickname": null
+    },
+    "variant": "main",
+    "expected": "Maya C",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "name": "Lin",
+      "display-name": "L. Park"
+    },
+    "variant": "alternate",
+    "expected": "L. Park",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "quantity": 0
+    },
+    "variant": "main",
+    "expected": "quantity must be an integer from 1 to 20",
+    "requestCount": 1,
+    "requestMethod": "POST"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "quantity": 2
+    },
+    "variant": "alternate",
+    "expected": "Valid",
+    "requestCount": 1,
+    "requestMethod": "POST"
+  }
+]

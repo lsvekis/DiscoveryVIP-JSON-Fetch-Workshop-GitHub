@@ -1,0 +1,202 @@
+{
+  "main": {
+    "samples/profile.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\": 7, \"name\": \"Maya\", \"address\": {\"city\": \"Toronto\"}, \"display-name\": \"Maya C\", \"credits\": 0, \"nickname\": null}"
+    },
+    "samples/products.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": 1, \"title\": \"Notebook\", \"price\": 9, \"stock\": 12, \"category\": \"desk\", \"tags\": [\"paper\", \"study\"]}, {\"id\": 2, \"title\": \"Bottle\", \"price\": 18, \"stock\": 0, \"category\": \"travel\", \"tags\": [\"reuse\", \"study\"]}, {\"id\": 3, \"title\": \"Pencil\", \"price\": 3, \"stock\": 8, \"category\": \"desk\", \"tags\": [\"draw\", \"paper\"]}, {\"id\": 4, \"title\": \"Bag\", \"price\": 32, \"stock\": 4, \"category\": \"travel\", \"tags\": [\"carry\"]}]"
+    },
+    "samples/settings.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"currency\": \"CAD\", \"theme\": \"light\", \"pageSize\": 2}"
+    },
+    "samples/catalog.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"featured\": \"samples/profile.json\"}"
+    },
+    "samples/empty.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[]"
+    },
+    "samples/wrong-shape.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"message\": \"This is an object, not a product list.\"}"
+    },
+    "samples/application-error.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\": {\"code\": \"PAUSED\", \"message\": \"Catalog paused\"}}"
+    },
+    "samples/categories.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": \"desk\", \"name\": \"Desk supplies\"}, {\"id\": \"travel\", \"name\": \"Travel gear\"}]"
+    },
+    "samples/orders.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": 101, \"productId\": 1, \"quantity\": 2}, {\"id\": 102, \"productId\": 3, \"quantity\": 4}]"
+    },
+    "samples/space name.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"message\": \"Encoded path works\"}"
+    },
+    "samples/private.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"name\": \"Maya\", \"email\": \"maya@example.com\", \"token\": \"DEMO_ONLY\"}"
+    },
+    "samples/broken.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"title\":\"Broken\", }"
+    },
+    "samples/plain.txt": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "body": "{\"message\":\"JSON text with a text/plain content type\"}"
+    },
+    "samples/missing.json": {
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "body": "<h1>Not found</h1>"
+    }
+  },
+  "alternate": {
+    "samples/profile.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"id\": 7, \"name\": \"Lin\", \"address\": {\"city\": \"Ottawa\"}, \"display-name\": \"Maya C\", \"credits\": 4, \"nickname\": null}"
+    },
+    "samples/products.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": 5, \"title\": \"Lamp\", \"price\": 25, \"stock\": 1, \"category\": \"desk\", \"tags\": [\"light\"]}, {\"id\": 6, \"title\": \"Case\", \"price\": 9, \"stock\": 0, \"category\": \"travel\", \"tags\": [\"carry\"]}]"
+    },
+    "samples/settings.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"currency\": \"USD\", \"theme\": \"light\", \"pageSize\": 2}"
+    },
+    "samples/catalog.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"featured\": \"samples/profile.json\"}"
+    },
+    "samples/empty.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[]"
+    },
+    "samples/wrong-shape.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"message\": \"This is an object, not a product list.\"}"
+    },
+    "samples/application-error.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\": {\"code\": \"PAUSED\", \"message\": \"Catalog paused\"}}"
+    },
+    "samples/categories.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": \"desk\", \"name\": \"Desk supplies\"}, {\"id\": \"travel\", \"name\": \"Travel gear\"}]"
+    },
+    "samples/orders.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "[{\"id\": 103, \"productId\": 5, \"quantity\": 2}]"
+    },
+    "samples/space name.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"message\": \"Encoded path works\"}"
+    },
+    "samples/private.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"name\": \"Maya\", \"email\": \"maya@example.com\", \"token\": \"DEMO_ONLY\"}"
+    },
+    "samples/broken.json": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"title\":\"Broken\", }"
+    },
+    "samples/plain.txt": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "body": "{\"message\":\"JSON text with a text/plain content type\"}"
+    },
+    "samples/missing.json": {
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "body": "<h1>Not found</h1>"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "urls": [
+    "samples/orders.json",
+    "samples/products.json"
+  ]
+}

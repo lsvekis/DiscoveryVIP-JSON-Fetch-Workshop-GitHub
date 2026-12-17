@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "cached": [
+        "Notebook",
+        "Pencil"
+      ]
+    },
+    "variant": "main",
+    "expected": {
+      "source": "cache",
+      "items": [
+        "Notebook",
+        "Pencil"
+      ]
+    },
+    "requestCount": 1,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "cached": [
+        "Lamp"
+      ]
+    },
+    "variant": "alternate",
+    "expected": {
+      "source": "cache",
+      "items": [
+        "Lamp"
+      ]
+    },
+    "requestCount": 1,
+    "requestMethod": "GET"
+  }
+]

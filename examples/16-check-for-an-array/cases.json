@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "message": "not a list"
+    },
+    "variant": "main",
+    "expected": [],
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": [
+      {
+        "id": 2
+      }
+    ],
+    "variant": "alternate",
+    "expected": [
+      {
+        "id": 2
+      }
+    ],
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

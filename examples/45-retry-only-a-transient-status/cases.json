@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Main example",
+    "input": {},
+    "variant": "main",
+    "expected": "Recovered on attempt 2",
+    "requestCount": 3,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {},
+    "variant": "alternate",
+    "expected": "Recovered on attempt 2",
+    "requestCount": 3,
+    "requestMethod": "GET"
+  }
+]

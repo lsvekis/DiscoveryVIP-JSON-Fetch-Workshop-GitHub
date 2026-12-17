@@ -1,0 +1,1 @@
+{"message":"JSON text with a text/plain content type"}

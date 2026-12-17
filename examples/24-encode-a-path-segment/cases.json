@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "name": "space name.json"
+    },
+    "variant": "main",
+    "expected": "Encoded path works",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/space name.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "name": "space name.json"
+    },
+    "variant": "alternate",
+    "expected": "Encoded path works",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/space name.json"
+    ]
+  }
+]

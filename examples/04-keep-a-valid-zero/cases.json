@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "credits": 0
+    },
+    "variant": "main",
+    "expected": 0,
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "credits": null
+    },
+    "variant": "alternate",
+    "expected": 10,
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]

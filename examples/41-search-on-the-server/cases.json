@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "query": "note"
+    },
+    "variant": "main",
+    "expected": [
+      "Notebook"
+    ],
+    "requestCount": 1,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "query": "lamp"
+    },
+    "variant": "alternate",
+    "expected": [
+      "Lamp"
+    ],
+    "requestCount": 1,
+    "requestMethod": "GET"
+  }
+]

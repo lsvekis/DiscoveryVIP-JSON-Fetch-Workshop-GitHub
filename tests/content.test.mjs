@@ -1,0 +1,6 @@
+import test from'node:test';import assert from'node:assert/strict';import vm from'node:vm';import{readFileSync}from'node:fs';import{assess,safeValue}from'../assets/runtime.mjs';
+const exercises=JSON.parse(readFileSync(new URL('../content/exercises.json',import.meta.url))),fixtures=JSON.parse(readFileSync(new URL('../content/fixtures.json',import.meta.url)));
+function factory(code){return fetch=>{const ctx=vm.createContext({fetch,SyntaxError,Request,Response,Headers,URL,URLSearchParams,AbortController,DOMException,setTimeout,clearTimeout,console});return vm.runInContext(code+';exercise',ctx,{timeout:1000});};}
+for(const x of exercises){test(`${x.id} reference — ${x.title}`,async()=>{const c=await assess(factory(x.solution),x.tests,fixtures);assert.ok(c.every(t=>t.passed),JSON.stringify(c));});test(`${x.id} starter needs an actual repair`,async()=>{const c=await assess(factory(x.starter),x.tests,fixtures);assert.ok(c.some(t=>!t.passed));});}
+test('exactly fifty distinct exercises and unique references',()=>{assert.equal(exercises.length,50);assert.equal(new Set(exercises.map(x=>x.solution)).size,50);});
+test('result contracts reject unsupported values',()=>{for(const value of [undefined,NaN,Infinity,new Response('{}')])assert.throws(()=>safeValue(value));});

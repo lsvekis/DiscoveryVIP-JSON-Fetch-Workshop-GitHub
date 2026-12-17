@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "url": "samples/broken.json"
+    },
+    "variant": "main",
+    "expected": "Invalid JSON",
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/broken.json"
+    ]
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "url": "samples/settings.json"
+    },
+    "variant": "alternate",
+    "expected": {
+      "currency": "USD",
+      "theme": "light",
+      "pageSize": 2
+    },
+    "requestCount": 1,
+    "requestMethod": "GET",
+    "requestPaths": [
+      "samples/settings.json"
+    ]
+  }
+]

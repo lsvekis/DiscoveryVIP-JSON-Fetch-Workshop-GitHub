@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Main example",
+    "input": {
+      "name": "Maya",
+      "active": true
+    },
+    "variant": "main",
+    "expected": "{\"name\":\"Maya\",\"active\":true}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  },
+  {
+    "label": "Different data or option",
+    "input": {
+      "name": "Lin",
+      "active": false
+    },
+    "variant": "alternate",
+    "expected": "{\"name\":\"Lin\",\"active\":false}",
+    "requestCount": 0,
+    "requestMethod": "GET"
+  }
+]
